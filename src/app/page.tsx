@@ -1,32 +1,77 @@
 import BlurFade from "@/components/magicui/blur-fade";
-import HeroTimeline from "@/components/hero-timeline";
-import { DATA } from "@/data/resume";
-import ProjectsSection from "@/components/section/projects-section";
+import HeroScene from "@/components/hero-scene";
+import HeroPerch from "@/components/hero-perch";
+import HeroSky from "@/components/hero-sky";
+import PixelGrass from "@/components/pixel-grass";
+import IntroWord from "@/components/intro/intro-word";
+import ExperienceSection from "@/components/section/experience-section";
+import SmallTalkSection from "@/components/section/small-talk-section";
+import WorkSection from "@/components/section/work-section";
 
 const BLUR_FADE_DELAY = 0.02;
 
+// The first headline is the page's headline; the scroll swap only changes what is shown.
+const HERO_LABEL = "Designer who engineers with vision";
+
+// Home layout follows andreas.vision: sky hero, work grid, a big-title block, footer.
 export default function Page() {
   return (
     <div>
-      {/* Hero */}
-      <section id="hero" className="hero-row">
-        <div className="flex flex-col w-full gap-4">
+      {/* Hero: a pinned scene. Scrolling closes the sky into one square that lands in the
+          second headline (hero-scene.tsx drives it; the styles are in globals.css). */}
+      <HeroScene>
+        <HeroSky />
+        <PixelGrass className="hero-grass" kids dissolve shade={0.4} crest={0.28} flowerScale={0.7} waitForIntro />
+        <HeroPerch />
+        <div className="hero-copy" data-sky-clear>
           <BlurFade delay={BLUR_FADE_DELAY}>
-            <h1 className="hero-headline">
-              I&apos;m Josh, an AI engineer who <em>designs</em>.
+            <h1 className="hero-display intro-headline" aria-label={HERO_LABEL} data-hero-title>
+              <span className="hero-before" aria-hidden="true">
+                <IntroWord i={0} side="left">Designer</IntroWord>{" "}
+                <IntroWord i={1} side="right">who</IntroWord>{" "}
+                <IntroWord i={2} side="left">engineers</IntroWord>{" "}
+                <IntroWord i={3} side="right">with</IntroWord>{" "}
+                <IntroWord i={4} side="left">vision</IntroWord>
+              </span>
+              <span className="hero-after" aria-hidden="true">
+                <IntroWord i={0} side="left">Design</IntroWord>{" "}
+                <span className="hero-slot" data-hero-slot />{" "}
+                <IntroWord i={1} side="right">Engineer</IntroWord>{" "}
+                <IntroWord i={2} side="left">who</IntroWord>{" "}
+                <IntroWord i={3} side="right">builds</IntroWord>{" "}
+                <IntroWord i={4} side="left">AI</IntroWord>{" "}
+                <IntroWord i={5} side="right">products</IntroWord>
+              </span>
             </h1>
           </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 2} className="intro-after">
+            <p className="hero-lede" data-hero-lede>
+              I&apos;m Josh, blending design thinking with technical expertise to
+              build AI products that feel effortless and perform flawlessly.
+            </p>
+          </BlurFade>
         </div>
+      </HeroScene>
 
-        <BlurFade delay={BLUR_FADE_DELAY * 3}>
-          <HeroTimeline />
+      {/* Work */}
+      <section id="projects" className="work-section">
+        {/* Plain wrapper, not BlurFade: a filtered ancestor would fight the case-open scale of .site-frame. */}
+        <div className="intro-after">
+          <WorkSection />
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section id="timeline">
+        <BlurFade delay={BLUR_FADE_DELAY * 4} inView className="intro-after">
+          <ExperienceSection />
         </BlurFade>
       </section>
 
-      {/* Projects */}
-      <section id="projects" className="content-section" style={{ paddingTop: 0 }}>
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <ProjectsSection />
+      {/* Small talk */}
+      <section id="small-talk">
+        <BlurFade delay={BLUR_FADE_DELAY * 4} inView className="intro-after">
+          <SmallTalkSection />
         </BlurFade>
       </section>
     </div>

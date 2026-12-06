@@ -2,6 +2,7 @@
 
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,11 +12,7 @@ const navItems: NavItem[] = [
   { href: "/", label: "Work" },
   { href: "/fun", label: "Fun" },
   { href: "/about", label: "About Me" },
-  {
-    href: "https://docs.google.com/document/d/1x19YGJlQSojIWc45jxIlWqeLazrIMuwa2XBdp25iFn4/edit?usp=sharing",
-    label: "Resume",
-    external: true,
-  },
+  { href: DATA.resumeUrl, label: "Resume", external: true },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -23,73 +20,48 @@ function isActive(pathname: string, href: string) {
   return pathname.startsWith(href);
 }
 
+// Desktop: floating pill (home mark + links) on the left, black CTA on the right.
 function DesktopNav() {
   const pathname = usePathname();
 
   return (
     <header className="site-header">
-      <div className="site-header-inner">
-        <Link
-          href="/"
-          className="site-header-name nav-link-highlight w-fit"
-          data-cursor="Home"
-        >
-          <span className="site-header-name-text">{DATA.name}</span>
-          <span className="site-header-role">AI + Design Engineer</span>
+      <div className="site-header-pill">
+        <Link href="/" className="site-header-home" aria-label="Home" data-cursor="Home">
+          <span className="site-header-mark" aria-hidden="true" />
         </Link>
-
-        <div className="site-header-end">
-          <nav className="site-nav">
-            {navItems.map((item) =>
-              item.external ? (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="Open"
-                  className="nav-link-highlight"
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  data-cursor="Open"
-                  className={cn(
-                    "nav-link-highlight",
-                    isActive(pathname, item.href) && "site-nav-active"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              )
-            )}
-          </nav>
-
-          <div className="site-header-actions">
-            {Object.entries(DATA.contact.social)
-              .filter(([, social]) => social.navbar)
-              .map(([name, social]) => {
-                const IconComponent = social.icon;
-                return (
-                  <Link
-                    key={name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="Visit"
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label={name}
-                  >
-                    <IconComponent className="h-4 w-4" />
-                  </Link>
-                );
-              })}
-          </div>
-        </div>
+        <nav className="site-nav">
+          {navItems.map((item) =>
+            item.external ? (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="Open"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                data-cursor="Open"
+                className={cn(isActive(pathname, item.href) && "site-nav-active")}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+        </nav>
       </div>
+
+      <a href={`mailto:${DATA.contact.email}`} className="site-header-cta" data-cursor="Email">
+        <span className="cta-pill">Get in touch</span>
+        <span className="cta-pill cta-round" aria-hidden="true">
+          <ArrowUpRight className="h-5 w-5" strokeWidth={1.75} />
+        </span>
+      </a>
     </header>
   );
 }

@@ -32,6 +32,8 @@ export const DATA = {
   summary:
     "I create experiences that feel effortless and perform flawlessly.",
   avatarUrl: "/me.png",
+  resumeUrl:
+    "https://docs.google.com/document/d/1x19YGJlQSojIWc45jxIlWqeLazrIMuwa2XBdp25iFn4/edit?usp=sharing",
   skills: [
     { name: "React", icon: ReactLight },
     { name: "Next.js", icon: NextjsIconDark },
@@ -157,6 +159,7 @@ export const DATA = {
       dates: "Beta",
       status: undefined,
       active: true,
+      description: "A maternal care app with daily health tracking, free on Google Play.",
       image: "/naya-cover.jpg",
       video: "",
     },
@@ -166,6 +169,8 @@ export const DATA = {
       dates: "August 2026",
       status: undefined,
       active: true,
+      description:
+        "Exploring the best-fit college programs for Pozorrubians. An end-to-end data project by Data Engineering Pilipinas with the SK Federation of Pozorrubio and Millennials PH Pangasinan.",
       image: "/gabaypoz-cover.png",
       video: "",
     },

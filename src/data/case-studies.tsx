@@ -1,4 +1,5 @@
 import { DATA } from "@/data/resume";
+import { NAYA } from "@/data/case-naya";
 
 /**
  * Case study content, one entry per project in DATA.projects.
@@ -17,7 +18,19 @@ export type Block =
   | { kind: "list"; items: string[] }
   | { kind: "image"; src: string; alt: string; caption?: string }
   | { kind: "quote"; text: string; by?: string }
-  | { kind: "stats"; items: { value: string; label: string }[] };
+  | { kind: "stats"; items: { value: string; label: string }[] }
+  /** Bold lead-in lines: a short label, then the sentence it introduces. */
+  | { kind: "leads"; items: { lead: string; text: string }[] }
+  /** Italic closing line. */
+  | { kind: "sign"; text: string }
+  /** Proportion bar plus legend. `weight` is the rough share of the screen (0 = legend only). */
+  | { kind: "palette"; items: { name: string; hex: string; role: string; weight: number }[] }
+  /** Type specimen cards, rendered in the real fonts. */
+  | { kind: "specimen"; items: { face: "sans" | "mono"; name: string; weights: string; role: string; sample: string }[] }
+  /** Diagram built in markup. One row per lane, nodes joined by arrows. */
+  | { kind: "flow"; lanes: { name: string; nodes: { label: string; note?: string; tone?: "rule" | "model" | "human" | "data" }[] }[] }
+  /** Screenshot slots. Drop a file at `public/<src>` and it replaces the placeholder on its own. */
+  | { kind: "slots"; items: { src: string; label: string; ratio?: string }[]; caption?: string };
 
 export type CaseSection = {
   /** URL-safe id, unique inside one case study. */
@@ -32,6 +45,10 @@ export type CaseSection = {
 export type CaseStudy = {
   slug: string;
   title: string;
+  /** Big serif line above the cover, as on the reference. */
+  headline?: string;
+  /** Shown in the left panel. */
+  date?: string;
   summary: string;
   tags: string[];
   /** Label and value pairs shown under the summary. */
@@ -62,8 +79,8 @@ const scaffold = (): CaseSection[] => [
 ];
 
 /** Your edits go here, keyed by project slug (naya, gabaypoz, atuna, co-chain). */
-const CASE_OVERRIDES: Record<string, Partial<Pick<CaseStudy, "summary" | "tags" | "sections">>> = {
-  naya: {},
+const CASE_OVERRIDES: Record<string, Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "tags" | "meta" | "sections">>> = {
+  naya: NAYA,
   gabaypoz: {},
   atuna: {},
   "co-chain": {},
@@ -79,9 +96,11 @@ const build = (p: Project): CaseStudy => {
   return {
     slug,
     title: p.title,
+    headline: o.headline,
+    date: o.date,
     summary: o.summary ?? ("description" in p ? p.description : ""),
     tags: o.tags ?? stack.slice(0, 3),
-    meta,
+    meta: o.meta ?? meta,
     cover: { image: p.image || undefined, video: p.video || undefined },
     sections: o.sections ?? scaffold(),
   };

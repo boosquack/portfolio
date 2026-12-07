@@ -1,119 +1,135 @@
 /* eslint-disable @next/next/no-img-element */
 import { slugify } from "@/data/case-studies";
 import { DATA } from "@/data/resume";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronsRight } from "lucide-react";
 import Link from "next/link";
 import AutoVideo from "./auto-video";
+import ExperimentsBelt, { type BeltTile } from "./experiments-belt";
+import Reveal, { Letters } from "./reveal";
+import { dmMono, hand, inter } from "./section-fonts";
 
 type Project = (typeof DATA.projects)[number];
 
-/** How many projects get a big case card on the left, like the three highlighted works of the reference. */
-const FEATURED = 3;
-/** Placeholder tiles on the wall until the user's own experiments exist: the media cycles through every project. */
-const WALL_TILES = 16;
+/** Tiles on the Experiments belt until real experiments exist: the projects' media, repeated. */
+const BELT_TILES = 18;
 
-/** The few small tags above each title: event, then the first stack items. */
-const tags = (p: Project): string[] => {
-  const out: string[] = [];
-  if (p.status) out.push(p.status);
-  if ("technologies" in p) out.push(...p.technologies.slice(0, 3));
-  if (out.length === 0) out.push(p.dates);
-  return out.slice(0, 4);
+/** The tabs that pop up over a card on hover, like the reference's "SWIFT" and "SSC'26 APP WINNER". */
+const TAGS: Record<string, string[]> = {
+  naya: ["Product", "Health", "Flutter"],
+  gabaypoz: ["Data", "Community"],
+  atuna: ["Real estate", "Web app"],
+  "co-chain": ["IoT", "Logistics", "AI"],
 };
+const tags = (p: Project): string[] => TAGS[slugify(p.title)] ?? [];
 
-/** First sentence of the description: it is the one-line client/context line under the title. */
-const line = (p: Project) => {
-  const d = "description" in p ? p.description : "";
-  const first = d.split(/(?<=\.)\s/)[0] ?? "";
-  return first;
-};
+const blurb = (p: Project) => ("description" in p ? p.description : "");
 
-const actions = (p: Project) => {
-  const out: { label: string; href: string }[] = [];
-  if (p.href) out.push({ label: "Visit project", href: p.href });
-  if ("links" in p) for (const l of p.links) out.push({ label: l.type, href: l.href });
-  return out;
-};
+/** Hand drawn double underline under the small labels. */
+function Underline() {
+  return (
+    <svg viewBox="0 0 74 14" aria-hidden="true" preserveAspectRatio="none" className="kw-underline">
+      <path d="M2 3 C20 1 52 1.5 72 2.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M10 7.5 C26 6 50 6.5 64 7.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M18 12 C30 11 46 11.4 56 11.8" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 /**
- * Selected work, laid out like andreas.vision's Work: on desktop the case cards stack on the left and a
- * two-column tile wall sits on the right (stacked below on small screens). One big rounded case card per project
- * (cover filling the card, black "View" pill in the corner), then small tags, a large title and
- * a quiet one-line context under it. Plain server markup, no scroll machinery: the card opens the
- * case study through the intercepting route (see case-transition.ts), and demo videos autoplay
- * muted. Keep this wrapper free of filters/transforms so the home page's case-open scale works.
+ * Featured Works and Experiments, laid out like kushbothra.com's home: a handwritten label over a big serif
+ * title, a yellow note beside it, a two column list of projects (image, then date, title and a short blurb),
+ * then a belt of small experiments that slides as you scroll. Plain server markup apart from the belt; each card
+ * opens the case study through the intercepting route (see case-transition.ts). Keep this wrapper free of
+ * filters/transforms so the home page's case-open scale works.
  */
 export default function WorkSection() {
-  const projects = DATA.projects.slice(0, FEATURED);
-  // The tile wall beside the cards (andreas.vision's right-hand column) is for small experiments. There are none
-  // yet, so it is filled with duplicates of the projects' media as placeholders; replace the entries with real
-  // experiments (a clip or image each, plus an optional link) when they exist.
-  const media = DATA.projects.map((p) => ({ title: p.title, video: p.video, image: p.image }));
-  const wall = Array.from({ length: WALL_TILES }, (_, i) => ({ ...media[i % media.length], key: `${i}` }));
+  const projects = DATA.projects;
+  const github = DATA.contact.social.GitHub.url;
+
+  // Placeholders: cycle the projects' media across the belt. Replace with real experiments (a clip or image each,
+  // a label and a link) when they exist.
+  const tiles: BeltTile[] = Array.from({ length: BELT_TILES }, (_, i) => {
+    const p = projects[i % projects.length];
+    return {
+      key: `${i}`,
+      href: `/work/${slugify(p.title)}`,
+      label: (p.status || p.dates || "2026").toUpperCase(),
+      title: p.title,
+      image: p.image || undefined,
+      video: p.video || undefined,
+    };
+  });
 
   return (
-    <div className="works">
-      <h2 className="sr-only">Selected work</h2>
-      <div className="works-studies">
-      {projects.map((p) => (
-        <article key={p.title} className="study">
-          <Link
-            href={`/work/${slugify(p.title)}`}
-            scroll={false}
-            className="study-lift"
-            aria-label={`Open the ${p.title} case study`}
-            data-cursor="View"
-          >
-            <span className="study-card">
-              {p.video ? (
-                <AutoVideo src={p.video} label={`${p.title} demo`} className="study-media" />
-              ) : (
-                <img src={p.image} alt={`${p.title} cover`} className="study-media" />
-              )}
-              <span className="study-view" aria-hidden="true">
-                <span className="study-view-label">View</span>
-                <span className="study-view-arrow">
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-              </span>
-            </span>
-          </Link>
-
-          <div className="study-caption">
-            <ul className="study-tags" aria-label="Tags">
-              {tags(p).map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <h3 className="study-title">{p.title}</h3>
-            {line(p) && <p className="study-line">{line(p)}</p>}
-            {actions(p).length > 0 && (
-              <p className="study-links">
-                {actions(p).map((a) => (
-                  <a key={a.label} href={a.href} target="_blank" rel="noopener noreferrer" data-cursor="Open">
-                    {a.label} <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </a>
-                ))}
-              </p>
-            )}
+    <>
+      <section className={`kw ${inter.className}`} aria-labelledby="featured-title">
+        <Reveal className="kw-head" amount={0.4}>
+          <div className="kw-words">
+            <p className={`kw-hand ${hand.className}`}>
+              explore my work!
+              <Underline />
+            </p>
+            <h2 id="featured-title" className="kw-title" aria-label="Featured Works">
+              <Letters text="Featured Works" />
+            </h2>
           </div>
-        </article>
-      ))}
-      </div>
+          <p className="kw-note">My recent projects: some are live, some still in progress</p>
+        </Reveal>
 
-      <ul className="works-wall" aria-label="More from the projects">
-        {wall.map((w) => (
-          <li key={w.key}>
-            <Link href={`/work/${slugify(w.title)}`} scroll={false} className="wall-tile" aria-label={`Open the ${w.title} case study`} data-cursor="View">
-              {w.video ? (
-                <AutoVideo src={w.video} className="wall-media" />
-              ) : (
-                <img src={w.image} alt="" className="wall-media" />
-              )}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+        <ul className="kw-list">
+          {projects.map((p) => (
+            <Reveal as="li" key={p.title} amount={0.25}>
+              <Link
+                href={`/work/${slugify(p.title)}`}
+                scroll={false}
+                className="kw-row"
+                aria-label={`Open the ${p.title} case study`}
+                data-cursor="View"
+              >
+                <span className="kw-card">
+                  {p.video ? (
+                    <AutoVideo src={p.video} label={`${p.title} demo`} className="kw-media" />
+                  ) : (
+                    <img src={p.image} alt={`${p.title} cover`} className="kw-media" />
+                  )}
+                  <span className={`kw-tags ${inter.className}`} aria-hidden="true">
+                    {tags(p).map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </span>
+                  {p.status && <span className={`kw-sticker ${dmMono.className}`}>{p.status}</span>}
+                </span>
+                <span className="kw-info">
+                  <span className={`kw-date ${dmMono.className}`}>{p.dates}</span>
+                  <span className="kw-name">{p.title}</span>
+                  <span className="kw-blurb">{blurb(p)}</span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
+
+      <section id="experiments" className={`kx ${inter.className}`} aria-labelledby="experiments-title">
+        <Reveal className="kw-head" amount={0.4}>
+          <div className="kw-words">
+            <p className={`kw-hand ${hand.className}`}>
+              things i play with.
+              <Underline />
+            </p>
+            <h2 id="experiments-title" className="kw-title" aria-label="Experiments">
+              <Letters text="Experiments" />
+            </h2>
+          </div>
+          <a className={`kx-all ${dmMono.className}`} href={github} target="_blank" rel="noopener noreferrer" data-cursor="Open">
+            <span className="kx-all-icon" aria-hidden="true">
+              <ChevronsRight className="h-4 w-4" strokeWidth={2} />
+            </span>
+            View all experiments
+          </a>
+        </Reveal>
+        <ExperimentsBelt tiles={tiles} />
+      </section>
+    </>
   );
 }

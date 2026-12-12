@@ -3,7 +3,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { CASE_STUDIES, type Block, type CaseStudy } from "@/data/case-studies";
 import { DATA } from "@/data/resume";
-import { plexMono, plexSans } from "./case-fonts";
+import CaseClip from "./case-clip";
+import { himmelSans, himmelScript, himmelSerif, plexMono, plexSans } from "./case-fonts";
+
+const SPECIMEN_FONT: Record<string, string> = {
+  sans: plexSans.className,
+  mono: plexMono.className,
+  "himmel-script": himmelScript.className,
+  "himmel-serif": himmelSerif.className,
+  "himmel-sans": himmelSans.className,
+};
 
 /** True when `public/<src>` exists, so a dropped-in screenshot replaces its placeholder by itself. */
 const hasPublicFile = (src: string) => {
@@ -42,6 +51,16 @@ function renderBlock(b: Block, i: number) {
           <img src={b.src} alt={b.alt} loading="lazy" />
           {b.caption && <figcaption>{b.caption}</figcaption>}
         </figure>
+      );
+    case "clip":
+      return <CaseClip key={i} src={b.src} poster={b.poster} label={b.label} />;
+    case "pair":
+      return (
+        <div key={i} className="xp-pair">
+          {b.items.map((m) => (
+            <img key={m.src} src={m.src} alt={m.alt} loading="lazy" />
+          ))}
+        </div>
       );
     case "quote":
       return (
@@ -105,15 +124,20 @@ function renderBlock(b: Block, i: number) {
     }
     case "specimen":
       return (
-        <div key={i} className="case-specimens">
-          {b.items.map((s) => (
-            <div key={s.name} className={s.face === "mono" ? plexMono.className : plexSans.className}>
-              <p className="case-specimen-sample">{s.sample}</p>
-              <p className="case-specimen-name">{s.name}</p>
+        <div key={i} className="case-specimens" data-count={b.items.length}>
+          {b.items.map((s) => {
+            // Handwriting is hard to read past a few words, so for the script face only the sample and name use it.
+            const script = s.face === "himmel-script";
+            const font = SPECIMEN_FONT[s.face];
+            return (
+            <div key={s.name} className={script ? undefined : font}>
+              <p className={script ? `case-specimen-sample ${font}` : "case-specimen-sample"}>{s.sample}</p>
+              <p className={script ? `case-specimen-name ${font}` : "case-specimen-name"}>{s.name}</p>
               <p className="case-specimen-meta">{s.weights}</p>
               <p className="case-specimen-meta">{s.role}</p>
             </div>
-          ))}
+            );
+          })}
         </div>
       );
     case "flow":
@@ -133,6 +157,20 @@ function renderBlock(b: Block, i: number) {
             </div>
           ))}
         </div>
+      );
+    case "links":
+      return (
+        <ul key={i} className="case-links">
+          {b.items.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer">
+                <strong>{l.label}</strong>
+                {l.note && <span>{l.note}</span>}
+                <span aria-hidden className="case-links-arrow">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       );
     case "slots":
       return (
@@ -196,14 +234,41 @@ function Cover({ study }: { study: CaseStudy }) {
   );
 }
 
+/** Experiment layout header: date, title, summary and folder tabs on the left, details on the right. */
+function Head({ study }: { study: CaseStudy }) {
+  return (
+    <header className="xp-head">
+      <div>
+        {study.date && <p className="case-mono xp-date">{study.date}</p>}
+        <h1 className="xp-title">{study.headline ?? study.title}</h1>
+        <p className="xp-lede">{study.summary}</p>
+        <ul className="xp-tabs" aria-label="Tags">
+          {study.tags.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <dl className="case-meta">
+        {study.meta.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </header>
+  );
+}
+
 /** Server-rendered body of a case study. Section ids match the left scroll guide. */
 export default function CaseContent({ study }: { study: CaseStudy }) {
   const others = CASE_STUDIES.filter((s) => s.slug !== study.slug);
+  const experiment = study.layout === "experiment";
   return (
-    <article className="case-article">
-      <Panel study={study} />
+    <article className={experiment ? "case-article xp" : "case-article"}>
+      {experiment ? <Head study={study} /> : <Panel study={study} />}
       <div className="case-main">
-        {study.headline && <p className="case-headline">{study.headline}</p>}
+        {!experiment && study.headline && <p className="case-headline">{study.headline}</p>}
         <Cover study={study} />
         {study.sections.map((s, i) => (
           <section key={s.id} id={`${study.slug}-${s.id}`} className="case-section">

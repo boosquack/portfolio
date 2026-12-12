@@ -1,0 +1,102 @@
+/* Page edges around the Work section (work-backdrop.tsx). */
+.wbd {
+  --wbd-width: 4.76vw;
+  --wbd-gray: color-mix(in srgb, var(--foreground) 5%, var(--background));
+  position: fixed;
+  inset: 0;
+  z-index: 40; /* under the case modal (55) and the sound switch (60) */
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+.wbd[data-shown] {
+  visibility: visible;
+  opacity: 1;
+}
+html[data-case] .wbd {
+  display: none;
+}
+
+.wbd-side {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--wbd-width);
+  overflow: hidden;
+  background: var(--wbd-gray);
+}
+.wbd-left {
+  left: 0;
+}
+.wbd-right {
+  right: 0;
+}
+.wbd-field {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.wbd-right .wbd-field {
+  transform: scaleX(-1);
+}
+.wbd-field[data-on] {
+  opacity: 1;
+}
+/* the faint grid of the thumbnails */
+.wbd-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(to right, transparent 0 31px, rgb(255 255 255 / 0.16) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgb(255 255 255 / 0.16) 31px 32px);
+}
+
+.wbd-fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 88px;
+  background: linear-gradient(to top, var(--background) 8%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+  mask-image: linear-gradient(to top, #000 35%, transparent);
+  transition: opacity 0.3s;
+}
+.wbd[data-footer] .wbd-fade {
+  opacity: 0;
+}
+
+/* the two thin guide lines beside the sidebar */
+.wbd-rule {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .wbd-side,
+  .wbd-rule {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wbd,
+  .wbd-field,
+  .wbd-fade {
+    transition: none;
+  }
+}

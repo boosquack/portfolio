@@ -70,9 +70,54 @@ Typical reference-site audit flow: `firecrawl map`/`crawl` to enumerate pages â†
 - The opening headline follows kushbothra.com: "hey folks!" (handwritten), "I'm Josh [photo], a designer who became a builder somewhere [pinwheel] along the way.", two rows of colour chips with pattern tiles, and the PSC'26 award line. All of it lives in `src/components/hero-bits.tsx` and `page.tsx`; styles are the HERO TEXT SETUP block at the end of `globals.css`.
 - The chip colours (yellow, green, blue, red) are a deliberate exception to the one-accent rule, requested by the owner. They fade with `--out` and are hidden once the second headline types in; the scroll scene underneath is unchanged.
 - Portrait is `public/josh-avatar.jpg`. Award wording is the owner's; keep it matching the trophy.
-- Cursor (`cursor-follow.tsx`, 2026-12-07, copied from kushbothra.com at the owner's request): a white dot with `mix-blend-mode: difference` (black on the light page) and a small "You" tag; over `data-cursor` elements it becomes an 80px circle with that label in lowercase. It is hidden until the first mouse move and on touch screens. Do not reintroduce the old yellow pill.
+- Cursor (`cursor-follow.tsx`, 2026-12-13, follows ameliazhang.vercel.app at the owner's request, replacing the kushbothra "You" dot): a 14px see-through dot that stretches into a paper-white pill over `data-cursor` elements, showing that label as written ("View Project" on work cards). Hidden until the first mouse move and on touch screens.
 
 
 ### Text reveal (from kushbothra.com)
 - Hero headline words rise from a mask (`.hero-before .intro-word` clip + `hero-word-rise`, 1.1s expo-out, 1.4em travel). The second line starts 100ms after the first (`:nth-of-type(n+9)`). Plays on every home load; the first-visit pixel intro still drives `.hero-after`.
 - Section heads (`.kw-head` wrapped in `Reveal`) stagger: handwritten label, then title letters (150ms + 35ms each), then note / "View all experiments" at 650ms.
+
+### Experiments belt (kushbothra.com, ported from its source)
+- `experiments-belt.tsx` is time-driven, not scroll-driven: while on screen it advances one tile per 2.6s with an eased step (28% linear drift + 72% cosine ease), tiles toward the right edge lag the left ones by up to 0.9s, the row loops forever (tiles repeated to fill the screen) and can be dragged. Pauses off screen, on keyboard focus and while dragging; static and hand-scrollable under reduced motion. rAF only, no scroll listener.
+- Heading letters stagger at 20ms each, like the reference.
+
+### Hero chip palette
+- Chips and tiles use the site's soft palette, not the reference's primaries: sage (Product Engineering, white flower on leaves tile), orchid (Prototyping, crescent moon with circling stars tile), butter (Design Systems, dots tile), sky blue (Apps, eye tile). Ink text on all of them. Hero words have 0.16em extra word spacing, and the photo and pinwheel have real spaces around them, like the reference.
+
+### Hero centring (Firefox)
+- Firefox once placed the hero about 52px left of the screen centre (nav stayed centred). The stage, `.hero-copy`, `.hero-display` and `.hero-before` are now explicit full-width `minmax(0, 1fr)` tracks with `text-align: center`, not shrink-to-fit grid items centred with `justify-items`/`justify-self`. Keep it that way; do not go back to centring these with shrink-to-fit boxes. (HERO CENTRING block at the end of globals.css.)
+
+## About block (home, ported from kushbothra.com #about)
+- Home order is now: hero, Featured Works, About (`section#about`), Experiments, small talk. The standalone Experience section was removed from `page.tsx` (`experience-section.tsx` is left unused); `work-section.tsx` exports `FeaturedWorks` and `Experiments` separately.
+- `about-section.tsx`: a floating vertical rail of tabs (Bio / Story / Work, role=tablist, arrow keys, "YOU" cursor on the open one) beside one selection frame (corner handles) holding the text on the left and the collage on the right; the rail turns horizontal and the frame stacks below 900px. `about-words.tsx`: headline whose two slots swap words every 4s (second slot 2s behind), each word with a design tool or devtools look; timers only run on screen and not under reduced motion. `about-collage.tsx`: two columns drifting in opposite directions at 40px/s via rAF (no scroll listener), pause on hover/focus/off screen, draggable, static under reduced motion.
+- Copy and tiles live in `src/data/about.ts` (draft text, edit freely) and `DATA.work` / `DATA.education` feed the Work tab. CSS is the ABOUT block at the end of `globals.css` (`.ab-*`, `.sw-*`). Beware: `.sw-line` sets `margin:0`, so overrides need `.sw-line.ab-head`.
+- The headline word effects (`about-words.tsx` + the `.sw-*` block) are a direct port of the reference's CSS: em units, 40px max via `cqw`, in/out blur-rise 0.6s/0.45s, dress animations delayed 0.35s (tag 0.6s), looks select / keys / redline / inspect / diff / pixel with the reference's colours. Do not restyle them from memory; compare against kushbothra.com. A full-bleed hairline (`.ab::before`) sits ~40px under Featured Works, then a ~220px gap before the frame; Experiments gets the same gap with no line.
+
+## Himmel case study
+- Content: `src/data/case-himmel.ts` (same shape as `case-naya.ts`), registered in `CASE_OVERRIDES` in `src/data/case-studies.tsx`. Screens are the Figma mockups at `public/himmel/*.png` (375x812, 1x, placeholder copy) and the cover is `public/himmel-cover.png`, composed from them.
+- Role claim is design only (look, scrapbook system, how the AI surfaces). The AI pipeline in the public repo was committed by teammates, so the AI section describes it as the team's work. Keep it that way unless that changes.
+- Facts come from the Himmel repo (README, `docs/DESIGN.md`, ADRs, `apps/web/src/ai`, `eval/`). No scores or usage numbers; do not add any without a source.
+- Case blocks added for it: `links` (outbound links) and `specimen` faces `himmel-script|serif|sans` (fonts in `case-fonts.ts`, loaded only for the specimen block).
+- `public/himmel-cover.svg` is the old placeholder and is no longer referenced.
+
+## noot case study
+- Content: `src/data/case-noot.ts`; media in `public/noot/` (cover, one clip + poster per section). `public/videos/noot-walkthrough.mp4` is the home card.
+- It uses `layout: "experiment"` (2026-12-11, owner request): the rounded playground sheet from kushbothra.com with a split header, no rail, and `case-clip.tsx` panels that grow in on scroll. EXPERIMENT SHEET block at the end of `globals.css`. Other case studies keep the rail layout.
+- Framed as the owner's solo project (2026-12-11, owner request: no "redesign/study" wording, no tool credit on the page). No reference link on the page (owner removed it 2026-12-11); do not re-add it unasked. Do not claim a team, users, shipping or React: the demo is a single HTML page on sample data.
+
+## Camiguin Trip case study
+- Content: `src/data/case-camiguin.ts` (`layout: "experiment"`, like noot); media in `public/camiguin/` (cover, three 8:5 clips with posters, two stills).
+- It is a prototype for an upcoming trip. Do not claim syncing, offline/PWA, live data or bookings that are not made. Keep the Phili '26 and @patrickdcz credits.
+
+## Project thumbnails
+- Cards use stills in `public/thumbs/<slug>.jpg` (1600x1000, owner request 2026-12-11): the project's real screen in a rounded window over its own patterned background, logo badge bottom right. Keep a new project in the same system.
+
+## Hero is one screen (2026-12-13, owner request)
+- The pinned scroll scene (second headline "Design Engineer who builds AI products", lede, perched kids) was removed for too much white space. `hero-scene.tsx` and `hero-perch.tsx` are unused. Do not bring the scene back unasked.
+- The five hero kids sit on the Work headline with their kites (`headline-perch.tsx`, reusing `drawPerched`; seats measured per glyph). The owner tried a shrinking landing frame in the sidebar and rejected it: do not bring it back.
+- The drag highlighter (yellow marks) is off at the owner's request: `highlighter-canvas.tsx` is no longer mounted in `layout.tsx`.
+- Cursor styles live in `cursor-follow.css`, imported by the component, not in `globals.css`.
+- Playground (2026-12-13, owner request): a wall with no gaps after terishim.com/playground (`playground-tiles.tsx` + `.css`), two columns, with the two full-width pieces below them (owner request): the Dungaw clip, the ASCII hover tile and an embedded "Claude Code Wrapped" parody (`public/experiments/claude-code-wrapped.html`, self-contained, OFL fonts inline). Every number in the Wrapped is made up on purpose and labelled so; keep the "larp edition" chip and never swap in real usage data. Tiles are not links; the name shows in the cursor pill. No work from the case studies on this page (latag tiles removed at the owner's request, 2026-12-13).
+- Delivery tracking table (`delivery-table.tsx` + `.css`, rows in `src/data/delivery-table.ts`): full width below the two columns, recreated from a clip the owner supplied; all data is made up and captioned as sample data. Add the original designer's name to the caption once known.
+- Studio intro (`neu-intro.tsx` + `.css`): full width under the delivery table at the bottom of the wall, motion recreated from a clip of neuperception.com that the owner supplied. Headline is the owner's; pictures are stills of the other playground pieces (`public/experiments/intro/`), no case-study work. Keep the visible "Motion after Neu Perception" credit; do not add their images, name or copy.
+- The ASCII hover menu is Teri Shim's design (terishim.com/playground), recreated in our code. Keep its visible credit. Do not add other people's clips or projects as the owner's work.

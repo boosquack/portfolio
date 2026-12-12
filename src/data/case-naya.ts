@@ -124,10 +124,6 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
             { lead: "Test with real users.", text: "A free exploration session with mothers, and task based sessions with midwives." },
           ],
         },
-        {
-          kind: "slots",
-          items: [{ src: "naya/process-board.png", label: "Process: design board or early console sketch", ratio: "16 / 9" }],
-        },
       ],
     },
     {
@@ -174,7 +170,7 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
         {
           kind: "leads",
           items: [
-            { lead: "Mobile.", text: "Flutter, five tabs: Home, Learn, Naya, Track and Care. She can log and read offline, and it syncs once she is back online. Points and badges reward consistency." },
+            { lead: "Mobile.", text: "Flutter, with Today, Care, Learn and Profile tabs around one Log button, and Naya's chat floating on every screen. She can log and read offline, and it syncs once she is back online. Points and badges reward consistency." },
             { lead: "Backend.", text: "Django REST on PostgreSQL in one monorepo. The provider console is server rendered Django." },
             { lead: "Escalation.", text: "A deterministic rules engine reads the day's logs against WHO antenatal guidance and DOH references. Guard tests in the repo enforce that a model never drives escalation." },
             { lead: "Personalisation.", text: "A transparent weighted score ranks lessons by health relevance, risk urgency, pregnancy stage, freshness and engagement, with a diversity pass so one topic cannot flood the list. The weights are hand tuned, not learned, and the page says so. The risk signal is advisory only." },
@@ -235,23 +231,23 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
         {
           kind: "slots",
           items: [
-            { src: "naya/app-home.png", label: "Home", ratio: "9 / 19" },
+            { src: "naya/app-home.png", label: "Today", ratio: "9 / 19" },
             { src: "naya/app-learn.png", label: "Learn", ratio: "9 / 19" },
-            { src: "naya/app-track.png", label: "Track", ratio: "9 / 19" },
+            { src: "naya/app-track.png", label: "All logs", ratio: "9 / 19" },
             { src: "naya/app-care.png", label: "Care", ratio: "9 / 19" },
           ],
         },
         { kind: "h3", text: "Clinician console" },
         {
           kind: "p",
-          text: "A worklist with a risk filter, then a patient page with five tabs: Home Logs, Records, Background, Vitals and Labs. A sticky bar keeps the patient's name in view while scrolling. SOAP notes, prescriptions and medical certificates share one chronological list. Midwives and nurses can write prescriptions, and certificates stay with physicians.",
+          text: "A worklist showing each patient's checkup dates and recent trend, then a patient page with six tabs: Home Logs, Records, Background, Vitals, Labs and Vitamins. A sticky bar keeps the patient's name in view while scrolling. SOAP notes, prescriptions and medical certificates share one chronological list. Midwives and nurses can write prescriptions, and certificates stay with physicians.",
         },
         {
           kind: "slots",
           items: [
             { src: "naya/console-patients.png", label: "Patients list", ratio: "16 / 10" },
             { src: "naya/console-home-logs.png", label: "Home Logs", ratio: "16 / 10" },
-            { src: "naya/console-risk.png", label: "Risk explanation", ratio: "16 / 10" },
+            { src: "naya/console-risk.png", label: "Danger signs", ratio: "16 / 10" },
             { src: "naya/console-records.png", label: "Records", ratio: "16 / 10" },
           ],
           caption: "Screens use seeded demo patients.",

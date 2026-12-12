@@ -2,7 +2,6 @@ import SoundToggle from "@/components/sound-toggle";
 import SmoothScroll from "@/components/smooth-scroll";
 import CursorFollow from "@/components/cursor-follow";
 import Footer from "@/components/footer";
-import HighlighterCanvas from "@/components/highlighter-canvas";
 import { introBootScript } from "@/components/intro/intro-config";
 import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -112,7 +111,6 @@ export default function RootLayout({
         </ThemeProvider>
         <SmoothScroll />
         <SoundToggle />
-        <HighlighterCanvas />
         <CursorFollow />
       </body>
     </html>

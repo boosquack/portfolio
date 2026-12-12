@@ -1,5 +1,9 @@
 import { DATA } from "@/data/resume";
 import { NAYA } from "@/data/case-naya";
+import { HIMMEL } from "@/data/case-himmel";
+import { NOOT } from "@/data/case-noot";
+import { CAMIGUIN } from "@/data/case-camiguin";
+import { LATAG } from "@/data/case-latag";
 
 /**
  * Case study content, one entry per project in DATA.projects.
@@ -12,6 +16,9 @@ import { NAYA } from "@/data/case-naya";
  * falls back to the placeholder scaffold below.
  */
 
+/** Which typeface a specimen card is set in. sans/mono are Naya's Plex pair; the rest are Himmel's trio. */
+export type SpecimenFace = "sans" | "mono" | "himmel-script" | "himmel-serif" | "himmel-sans";
+
 export type Block =
   | { kind: "p"; text: string }
   | { kind: "h3"; text: string }
@@ -21,14 +28,20 @@ export type Block =
   | { kind: "stats"; items: { value: string; label: string }[] }
   /** Bold lead-in lines: a short label, then the sentence it introduces. */
   | { kind: "leads"; items: { lead: string; text: string }[] }
+  /** Screen recording in a grey panel. */
+  | { kind: "clip"; src: string; poster: string; label: string }
+  /** Two images side by side. */
+  | { kind: "pair"; items: { src: string; alt: string }[] }
   /** Italic closing line. */
   | { kind: "sign"; text: string }
   /** Proportion bar plus legend. `weight` is the rough share of the screen (0 = legend only). */
   | { kind: "palette"; items: { name: string; hex: string; role: string; weight: number }[] }
   /** Type specimen cards, rendered in the real fonts. */
-  | { kind: "specimen"; items: { face: "sans" | "mono"; name: string; weights: string; role: string; sample: string }[] }
+  | { kind: "specimen"; items: { face: SpecimenFace; name: string; weights: string; role: string; sample: string }[] }
   /** Diagram built in markup. One row per lane, nodes joined by arrows. */
   | { kind: "flow"; lanes: { name: string; nodes: { label: string; note?: string; tone?: "rule" | "model" | "human" | "data" }[] }[] }
+  /** Outbound links, e.g. the live app and the source. Opens in a new tab. */
+  | { kind: "links"; items: { label: string; href: string; note?: string }[] }
   /** Screenshot slots. Drop a file at `public/<src>` and it replaces the placeholder on its own. */
   | { kind: "slots"; items: { src: string; label: string; ratio?: string }[]; caption?: string };
 
@@ -45,6 +58,8 @@ export type CaseSection = {
 export type CaseStudy = {
   slug: string;
   title: string;
+  /** "experiment" is the rounded sheet with a split header, after kushbothra.com's playground. */
+  layout?: "experiment";
   /** Big serif line above the cover, as on the reference. */
   headline?: string;
   /** Shown in the left panel. */
@@ -78,12 +93,14 @@ const scaffold = (): CaseSection[] => [
   { id: "reflection", label: "Reflection", blocks: [placeholder("what you would do next")] },
 ];
 
-/** Your edits go here, keyed by project slug (naya, gabaypoz, atuna, co-chain). */
-const CASE_OVERRIDES: Record<string, Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "tags" | "meta" | "sections">>> = {
+/** Your edits go here, keyed by project slug (naya, gabaypoz, himmel, noot, camiguin-trip, latag). */
+const CASE_OVERRIDES: Record<string, Partial<Pick<CaseStudy, "layout" | "headline" | "date" | "summary" | "tags" | "meta" | "cover" | "sections">>> = {
   naya: NAYA,
   gabaypoz: {},
-  atuna: {},
-  "co-chain": {},
+  himmel: HIMMEL,
+  noot: NOOT,
+  "camiguin-trip": CAMIGUIN,
+  latag: LATAG,
 };
 
 const build = (p: Project): CaseStudy => {
@@ -96,12 +113,13 @@ const build = (p: Project): CaseStudy => {
   return {
     slug,
     title: p.title,
+    layout: o.layout,
     headline: o.headline,
     date: o.date,
     summary: o.summary ?? ("description" in p ? p.description : ""),
     tags: o.tags ?? stack.slice(0, 3),
     meta: o.meta ?? meta,
-    cover: { image: p.image || undefined, video: p.video || undefined },
+    cover: o.cover ?? { image: p.image || undefined, video: p.video || undefined },
     sections: o.sections ?? scaffold(),
   };
 };

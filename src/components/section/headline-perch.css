@@ -1,0 +1,20 @@
+/* The kids and kites on the Work headline (headline-perch.tsx). */
+.hp-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* sky above the headline for the kites, and room under the clock line for the kids to sit */
+@media (prefers-reduced-motion: no-preference) {
+  .wb:not([data-page]) .wb-intro {
+    position: relative;
+    padding-top: 96px;
+  }
+  .wb:not([data-page]) .wb-intro .wb-kicker {
+    margin-bottom: 40px;
+  }
+}

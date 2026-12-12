@@ -1,0 +1,17 @@
+/* Landing to work (landing-handoff.tsx sets --leave on #hero as the page scrolls). */
+
+/* the grass keeps its crest and fades into the page from below, so there is no cut edge */
+.hero-sky-section .hero-grass .pixel-grass-canvas {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--leave, 0) * 80%), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--leave, 0) * 80%), transparent);
+}
+
+.hero-sky-section .hero-copy {
+  opacity: calc(1 - var(--leave, 0) * 1.1);
+  translate: 0 calc(var(--leave, 0) * -32px);
+}
+
+/* no extra band of white between the grass and the headline */
+.work-section:has(.wb:not([data-page])) {
+  padding-top: 0;
+}

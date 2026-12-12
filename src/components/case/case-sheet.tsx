@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ChevronLeft, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { canScaleHome, lockHome, playClose, playOpen, reducedMotion, unlockHome } from "@/lib/case-transition";
@@ -17,11 +17,13 @@ export default function CaseSheet({
   sections,
   intercepted = false,
   label,
+  layout,
 }: {
   children: React.ReactNode;
   sections: RailSection[];
   intercepted?: boolean;
   label: string;
+  layout?: "experiment";
 }) {
   const router = useRouter();
   const sheet = useRef<HTMLDivElement>(null);
@@ -78,9 +80,14 @@ export default function CaseSheet({
     return () => window.removeEventListener("keydown", onKey);
   }, [close]);
 
+  const experiment = layout === "experiment";
+
   return (
+    <>
+    {experiment && !intercepted && <div className="xp-scrim" aria-hidden />}
     <div
       ref={sheet}
+      data-layout={layout}
       className="case-sheet"
       data-enter={intercepted ? "pending" : undefined}
       data-smooth-scroll-ignore=""
@@ -88,13 +95,25 @@ export default function CaseSheet({
       aria-modal={intercepted ? true : undefined}
       aria-label={label}
     >
+      {experiment && (
+        <p className="xp-bar" aria-hidden>
+          {label}
+        </p>
+      )}
       <div ref={scroller} className="case-scroll" tabIndex={-1}>
+        {experiment && (
+          <button type="button" className="xp-back" onClick={() => void close()}>
+            <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
+            All work
+          </button>
+        )}
         {children}
       </div>
-      <CaseRail sections={sections} scrollerRef={scroller} />
+      {!experiment && <CaseRail sections={sections} scrollerRef={scroller} />}
       <button type="button" className="case-close" onClick={() => void close()} aria-label="Close case study" data-cursor="Close">
         <X className="h-5 w-5" strokeWidth={1.75} />
       </button>
     </div>
+    </>
   );
 }

@@ -7,10 +7,13 @@ import { Inter, Just_Me_Again_Down_Here } from "next/font/google";
 const hand = Just_Me_Again_Down_Here({ subsets: ["latin"], weight: "400", display: "swap", preload: false });
 const inter = Inter({ subsets: ["latin"], axes: ["opsz"], display: "swap", preload: false });
 
-const YELLOW = "#ecb22e";
-const GREEN = "#2eb67d";
-const BLUE = "#36c5f0";
-const RED = "#e01e5a";
+/* Soft palette to sit with the rest of the site: leaf sage and moss, orchid and plum, butter, sky. */
+const SAGE = "#a9c99b";
+const MOSS = "#4f7a4a";
+const ORCHID = "#dcaee6";
+const PLUM = "#5b4670";
+const BUTTER = "#f2d98f";
+const SKY = "#93c2f3";
 const INK = "#111212";
 
 /* Everything below is a span (the headline is an h1), laid out with display in CSS. */
@@ -39,7 +42,7 @@ export function HeroPinwheel() {
   return (
     <svg className="hero-pinwheel" viewBox="0 0 40 40" aria-hidden="true">
       {[0, 90, 180, 270].map((deg) => (
-        <path key={deg} transform={`rotate(${deg} 20 20)`} d="M20 20 V3 Q20 2 21 2 H37 Q38 2 38 3 V8 Q38 20 20 20 Z" fill={YELLOW} />
+        <path key={deg} transform={`rotate(${deg} 20 20)`} d="M20 20 V3 Q20 2 21 2 H37 Q38 2 38 3 V8 Q38 20 20 20 Z" fill="#ecca6e" />
       ))}
     </svg>
   );
@@ -48,84 +51,97 @@ export function HeroPinwheel() {
 const EYE_PATH =
   "M365.914 394.012C516.48 394.012 647.127 297.818 712.173 239.865C738.38 216.516 738.38 177.497 712.173 154.147C647.127 96.1942 516.48 0 365.914 0C215.348 0 84.702 96.1942 19.6557 154.147C-6.55192 177.497 -6.55188 216.516 19.6557 239.865C84.702 297.818 215.348 394.012 365.914 394.012ZM365.914 334.452C441.965 334.452 503.615 272.916 503.615 197.005C503.615 121.096 441.965 59.5597 365.914 59.5597C289.865 59.5597 228.215 121.096 228.215 197.005C228.215 272.916 289.865 334.452 365.914 334.452Z";
 
-/* Tiles move like the reference: the squares and the eye's star turn once every 3s, the burst turns the other
-   way, and the four dots pulse in and out, 0.1s apart. Animations are in globals.css (HERO TEXT SETUP). */
-function Tile({ kind }: { kind: "squares" | "burst" | "dots" | "eye" }) {
+/* Tiles move like the reference: the flower and the eye's star turn once every 3s, the stars circle the moon the other way,
+   and the four dots pulse in and out, 0.1s apart. Animations are in globals.css (HERO TEXT SETUP). */
+function Tile({ kind }: { kind: "bloom" | "moon" | "dots" | "eye" }) {
   switch (kind) {
-    case "squares":
+    case "bloom":
+      /* a white flower on leaves */
       return (
         <svg className="hero-tile" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="1" y="1" width="38" height="38" fill={YELLOW} stroke="#4a3515" strokeWidth="1.4" strokeDasharray="3 2" />
-          <g className="hero-spin" fill={INK}>
-            <rect x="7" y="7" width="12" height="12" />
-            <rect x="21" y="7" width="12" height="12" />
-            <rect x="7" y="21" width="12" height="12" />
-            <rect x="21" y="21" width="12" height="12" />
+          <rect x="1" y="1" width="38" height="38" fill={SAGE} stroke={MOSS} strokeWidth="1.4" strokeDasharray="3 2" />
+          {[45, 135, 225, 315].map((deg) => (
+            <ellipse key={deg} cx="20" cy="8" rx="2.8" ry="6.6" fill={MOSS} transform={`rotate(${deg} 20 20)`} />
+          ))}
+          <g className="hero-spin">
+            {[0, 60, 120, 180, 240, 300].map((deg) => (
+              <ellipse key={deg} cx="20" cy="11.6" rx="4.3" ry="8" fill="#fff" stroke={MOSS} strokeWidth="0.5" strokeOpacity="0.35" transform={`rotate(${deg} 20 20)`} />
+            ))}
           </g>
+          <circle cx="20" cy="20" r="4.4" fill={BUTTER} />
+          <circle cx="18.6" cy="18.8" r="1" fill="#fff" fillOpacity="0.7" />
         </svg>
       );
-    case "burst": {
-      const pts = Array.from({ length: 24 }, (_, i) => {
-        const a = (i * Math.PI) / 12;
-        const r = i % 2 === 0 ? 27 : 14;
-        return `${(20 + r * Math.cos(a)).toFixed(2)},${(20 + r * Math.sin(a)).toFixed(2)}`;
-      }).join(" ");
+    case "moon":
+      /* a crescent moon with little stars circling it */
       return (
         <svg className="hero-tile" viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" fill={INK} />
-          <polygon className="hero-spin" data-reverse points={pts} fill={GREEN} />
-          <circle cx="20" cy="20" r="8.8" fill={RED} />
+          <rect width="40" height="40" fill={PLUM} />
+          <g className="hero-spin" data-reverse>
+            {[0, 120, 240].map((deg) => (
+              <path
+                key={deg}
+                d="M20 2.6 Q20.5 5.5 23.4 6 Q20.5 6.5 20 9.4 Q19.5 6.5 16.6 6 Q19.5 5.5 20 2.6 Z"
+                fill={ORCHID}
+                transform={`rotate(${deg} 20 20)`}
+              />
+            ))}
+          </g>
+          <path d="M23.4 12.2 A9 9 0 1 0 28.6 26.6 A7.2 7.2 0 0 1 23.4 12.2 Z" fill={BUTTER} />
+          <circle cx="6" cy="33.4" r="1" fill={BUTTER} />
+          <circle cx="34.2" cy="33" r="1.2" fill={BUTTER} />
         </svg>
       );
-    }
     case "dots":
       return (
         <svg className="hero-tile" viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" fill={BLUE} />
+          <rect width="40" height="40" fill="#f7e5ae" />
           {[
             [14.8, 14.8],
             [25.2, 14.8],
             [14.8, 25.2],
             [25.2, 25.2],
           ].map(([cx, cy], i) => (
-            <circle key={i} className="hero-pulse" style={{ animationDelay: `${i * 0.1}s` }} cx={cx} cy={cy} r="5.1" fill={INK} />
+            <circle key={i} className="hero-pulse" style={{ animationDelay: `${i * 0.1}s` }} cx={cx} cy={cy} r="5.1" fill={PLUM} />
           ))}
-          <circle cx="6.4" cy="6.4" r="4.4" fill={RED} />
-          <circle cx="32.5" cy="8.1" r="1.25" fill={RED} />
-          <circle cx="7.5" cy="34.3" r="1.25" fill={RED} />
-          <circle cx="34" cy="33.6" r="3.4" fill={RED} />
+          <circle cx="6.4" cy="6.4" r="4.4" fill={ORCHID} />
+          <circle cx="32.5" cy="8.1" r="1.25" fill={MOSS} />
+          <circle cx="7.5" cy="34.3" r="1.25" fill={MOSS} />
+          <circle cx="34" cy="33.6" r="3.4" fill={SKY} />
         </svg>
       );
     case "eye":
+      /* an all-seeing eye, a nod to the witchy side */
       return (
         <svg className="hero-tile" viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" fill={RED} />
+          <rect width="40" height="40" fill={SKY} />
           <svg x="0" y="9.2" width="40" height="21.6" viewBox="0 0 732 395">
             <path fillRule="evenodd" clipRule="evenodd" d={EYE_PATH} fill="#fff" />
           </svg>
+          <circle cx="20" cy="20" r="6.8" fill={PLUM} />
           <path
             className="hero-spin"
-            d="M20 10.8 Q20.9 19.1 29.2 20 Q20.9 20.9 20 29.2 Q19.1 20.9 10.8 20 Q19.1 19.1 20 10.8 Z"
-            fill={YELLOW}
+            d="M20 13.6 Q20.7 19.3 26.4 20 Q20.7 20.7 20 26.4 Q19.3 20.7 13.6 20 Q19.3 19.3 20 13.6 Z"
+            fill={BUTTER}
           />
         </svg>
       );
   }
 }
 
-type Item = { label: string; tone: "yellow" | "green" | "blue" | "red" } | { tile: "squares" | "burst" | "dots" | "eye" };
+type Item = { label: string; tone: "sage" | "orchid" | "butter" | "blue" } | { tile: "bloom" | "moon" | "dots" | "eye" };
 
 const ROWS: Item[][] = [
   [
-    { label: "Product Engineering", tone: "yellow" },
-    { tile: "squares" },
-    { label: "Prototyping", tone: "green" },
-    { tile: "burst" },
+    { label: "Product Engineering", tone: "sage" },
+    { tile: "bloom" },
+    { label: "Prototyping", tone: "orchid" },
+    { tile: "moon" },
   ],
   [
-    { label: "Design Systems", tone: "blue" },
+    { label: "Design Systems", tone: "butter" },
     { tile: "dots" },
-    { label: "Apps", tone: "red" },
+    { label: "Apps", tone: "blue" },
     { tile: "eye" },
   ],
 ];

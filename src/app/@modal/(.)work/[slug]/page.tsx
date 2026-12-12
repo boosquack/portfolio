@@ -21,7 +21,7 @@ export default async function Page({ params }: Props) {
   if (!study) notFound();
   const sections = study.sections.map((s) => ({ anchor: `${study.slug}-${s.id}`, label: s.label }));
   return (
-    <CaseSheet intercepted sections={sections} label={study.title}>
+    <CaseSheet intercepted sections={sections} label={study.headline && study.layout ? study.headline : study.title} layout={study.layout}>
       <CaseContent study={study} />
     </CaseSheet>
   );

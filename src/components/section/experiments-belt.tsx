@@ -12,6 +12,9 @@ export type BeltTile = {
   title: string;
   image?: string;
   video?: string;
+  poster?: string;
+  /** A standalone page under public/: opens in its own tab. */
+  external?: boolean;
 };
 
 /** Tile sizes cycle like the reference's belt: a ragged row, all sitting on one baseline. */
@@ -209,6 +212,9 @@ export default function ExperimentsBelt({ tiles }: { tiles: BeltTile[] }) {
               <Link
                 href={t.href}
                 scroll={false}
+                prefetch={t.external ? false : undefined}
+                target={t.external ? "_blank" : undefined}
+                rel={t.external ? "noopener" : undefined}
                 className="kx-tile"
                 aria-label={`Open ${t.title}`}
                 tabIndex={copy ? -1 : undefined}
@@ -224,7 +230,7 @@ export default function ExperimentsBelt({ tiles }: { tiles: BeltTile[] }) {
                   </svg>
                 </span>
                 <span className="kx-image">
-                  {t.video ? <AutoVideo src={t.video} /> : <img src={t.image} alt="" loading="lazy" />}
+                  {t.video ? <AutoVideo src={t.video} poster={t.poster} /> : <img src={t.image} alt="" loading="lazy" />}
                 </span>
               </Link>
             </li>

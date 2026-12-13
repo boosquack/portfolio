@@ -6,13 +6,20 @@ export const ABOUT_LEAD = [
   "Currently, I’m studying computer science at STI College, building where design and engineering meet.",
 ];
 
-export const ABOUT_PHOTOS = [
+/** `position` frames a photo inside the 4:3 rail; `tone` shows the whole picture on that colour instead of cropping. */
+export const ABOUT_PHOTOS: { src: string; caption: string; position?: string; tone?: string }[] = [
   { src: "/events/psc-team.jpg", caption: "With the team at PH Startup Week 2026." },
+  { src: "/events/enactus.jpg", caption: "Took Naya to the Enactus Philippines nationals.", position: "50% 85%" },
+  { src: "/events/psc-trophy.jpg", caption: "1st runner up, Philippine Startup Challenge national finals.", position: "50% 30%" },
   { src: "/events/best-thesis.jpg", caption: "Best Thesis, 1st place for Naya at STI General Santos." },
   { src: "/events/thesis-defense.jpg", caption: "Defending Naya with the team." },
+  { src: "/events/gohealthy-davao.jpg", caption: "Go Healthy with Taiwan, SCALE NCR. First place with Naya.", position: "50% 20%" },
+  { src: "/events/appcon.jpg", caption: "Team-03 placed 2nd overall with Himmel, with the top Product score.", tone: "#2a1466" },
   { src: "/events/byteforward.jpg", caption: "ByteForward 2025, a top 10 team in the Mindanao leg." },
-  { src: "/events/csta-president.jpg", caption: "Leading the computer science student org at STI." },
   { src: "/events/propestate.jpg", caption: "Top 2 at PropTech Davao HackState." },
+  { src: "/events/csta-president.jpg", caption: "Leading the computer science student org at STI." },
+  { src: "/events/debate.jpg", caption: "Speaking as Government Whip at a school debate.", position: "50% 40%" },
+  { src: "/events/shoot.jpg", caption: "Off duty, out in the open.", position: "50% 25%" },
 ];
 
 /** The story under the photos. It builds to the last lines; `turn` and `punch` are set in italics. */

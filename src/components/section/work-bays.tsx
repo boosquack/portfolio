@@ -14,7 +14,7 @@ type Project = (typeof DATA.projects)[number];
 
 /** One short line per project, shown beside its name on the card. */
 const TAGLINES: Record<string, string> = {
-  naya: "Maternal care with daily health tracking.",
+  naya: "Connected care for the whole maternal journey.",
   gabaypoz: "Best-fit college programs for Pozorrubians.",
   himmel: "A family memory archive for OFW families.",
   noot: "A workday app for the person clocking in.",

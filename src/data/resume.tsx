@@ -32,8 +32,8 @@ export const DATA = {
   summary:
     "I create experiences that feel effortless and perform flawlessly.",
   avatarUrl: "/me.png",
-  resumeUrl:
-    "https://docs.google.com/document/d/1x19YGJlQSojIWc45jxIlWqeLazrIMuwa2XBdp25iFn4/edit?usp=sharing",
+  // the PDF in public/, opened in a new tab by every Resume link
+  resumeUrl: "/resume.pdf",
   skills: [
     { name: "React", icon: ReactLight },
     { name: "Next.js", icon: NextjsIconDark },
@@ -159,7 +159,7 @@ export const DATA = {
       dates: "Beta",
       status: undefined,
       active: true,
-      description: "A maternal care app with daily health tracking, free on Google Play.",
+      description: "A maternal health ecosystem that connects mothers to their care from pregnancy to postpartum, free on Google Play.",
       image: "/thumbs/naya.jpg",
       video: "",
     },
@@ -188,7 +188,7 @@ export const DATA = {
     {
       title: "noot",
       href: "",
-      dates: "December 2026",
+      dates: "2026",
       status: "Solo project",
       active: true,
       description:
@@ -199,7 +199,7 @@ export const DATA = {
     {
       title: "Camiguin Trip",
       href: "",
-      dates: "December 2026",
+      dates: "2026",
       status: "Family trip",
       active: true,
       description:
@@ -210,7 +210,7 @@ export const DATA = {
     {
       title: "latag",
       href: "",
-      dates: "December 2026",
+      dates: "2026",
       status: "Solo project",
       active: true,
       description:

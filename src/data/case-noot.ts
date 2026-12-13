@@ -2,16 +2,15 @@ import type { CaseStudy } from "@/data/case-studies";
 
 /** noot is a solo project. Keep the one-line layout reference at the end, and claim only what the demo does. */
 export const NOOT: Partial<Pick<CaseStudy, "layout" | "headline" | "date" | "summary" | "tags" | "meta" | "cover" | "sections">> = {
-  layout: "experiment",
   headline: "noot: your workday, sorted",
   cover: { image: "/thumbs/noot.jpg" },
-  date: "Dec 2026",
+  date: "2026",
   summary:
     "noot is a workday app built around the person clocking in, with a Philippine calendar of holidays and pay days. It is a front-end demo running on sample data.",
   tags: ["Individual project", "Web app", "Prototype"],
   meta: [
     ["Role", "Product design"],
-    ["Timeline", "Dec 2026"],
+    ["Timeline", "2026"],
     ["Team", "Solo"],
     ["Platform", "Web app"],
   ],

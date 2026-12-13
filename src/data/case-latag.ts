@@ -2,16 +2,15 @@ import type { CaseStudy } from "@/data/case-studies";
 
 /** Claim only the design and front end work and what the demo shows. The suggestion logic and the Groq call came with the project latag started from. */
 export const LATAG: Partial<Pick<CaseStudy, "layout" | "headline" | "date" | "summary" | "tags" | "meta" | "cover" | "sections">> = {
-  layout: "experiment",
   headline: "latag: AI that asks first",
   cover: { image: "/thumbs/latag.jpg" },
-  date: "Dec 2026",
+  date: "2026",
   summary:
     "latag is a task manager for small teams. As you write a task, a language model proposes a clearer title, a description and a priority, and nothing changes until you accept it.",
   tags: ["Individual project", "Web app", "AI"],
   meta: [
     ["Role", "Product design, front end"],
-    ["Timeline", "Dec 2026"],
+    ["Timeline", "2026"],
     ["Team", "Solo"],
     ["Stack", "Next.js, Express, Groq"],
   ],

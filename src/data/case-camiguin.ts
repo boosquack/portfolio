@@ -5,16 +5,15 @@ import type { CaseStudy } from "@/data/case-studies";
  * nothing booked yet. The trip is upcoming, so keep it in the present or future tense.
  */
 export const CAMIGUIN: Partial<Pick<CaseStudy, "layout" | "headline" | "date" | "summary" | "tags" | "meta" | "cover" | "sections">> = {
-  layout: "experiment",
   headline: "Camiguin: our first family trip",
   cover: { image: "/thumbs/camiguin-trip.jpg" },
-  date: "Dec 2026",
+  date: "2026",
   summary:
     "A phone web app for five days in Camiguin that keeps the plan, the tickets and who paid for what in one place. I am building it before we go.",
   tags: ["Personal project", "Web app", "Prototype"],
   meta: [
     ["Role", "Designer and developer"],
-    ["Timeline", "Weeks before the trip"],
+    ["Timeline", "2026"],
     ["Team", "Me"],
     ["Platform", "Web app"],
     ["Built with", "React, TypeScript, Claude"],

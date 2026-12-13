@@ -1,5 +1,6 @@
 import { DATA } from "@/data/resume";
 import { NAYA } from "@/data/case-naya";
+import { GABAYPOZ } from "@/data/case-gabaypoz";
 import { HIMMEL } from "@/data/case-himmel";
 import { NOOT } from "@/data/case-noot";
 import { CAMIGUIN } from "@/data/case-camiguin";
@@ -42,6 +43,20 @@ export type Block =
   | { kind: "flow"; lanes: { name: string; nodes: { label: string; note?: string; tone?: "rule" | "model" | "human" | "data" }[] }[] }
   /** Outbound links, e.g. the live app and the source. Opens in a new tab. */
   | { kind: "links"; items: { label: string; href: string; note?: string }[] }
+  /** Two audiences' needs side by side. */
+  | { kind: "tension"; heads: [string, string]; rows: [string, string][]; note?: string }
+  /** Numbered steps across a journey, each with the point where it breaks. */
+  | { kind: "journey"; items: { title: string; text: string; pain: string }[] }
+  /** Scope call: what was on the table, then what it narrowed to. */
+  | { kind: "shift"; from: { title: string; chips: string[] }; to: { title: string; items: { name: string; text: string }[] } }
+  /** A "How might we" question; `text` finishes the sentence. */
+  | { kind: "hmw"; text: string }
+  /** Numbered decision heading. Numbers follow the order on the page. */
+  | { kind: "decision"; title: string; tag: string; note: string }
+  /** One version of a design: screenshot plus what worked and what did not. */
+  | { kind: "stage"; label: string; note: string; final?: boolean; phone?: boolean; image?: { src: string; alt: string }; marks: { ok: boolean; text: string }[] }
+  /** Numbered takeaways. */
+  | { kind: "reflect"; items: { title: string; text: string }[] }
   /** Screenshot slots. Drop a file at `public/<src>` and it replaces the placeholder on its own. */
   | { kind: "slots"; items: { src: string; label: string; ratio?: string }[]; caption?: string };
 
@@ -60,6 +75,8 @@ export type CaseStudy = {
   title: string;
   /** "experiment" is the rounded sheet with a split header, after kushbothra.com's playground. */
   layout?: "experiment";
+  /** Shows "01 Problem" style markers above section headings. */
+  numbered?: boolean;
   /** Big serif line above the cover, as on the reference. */
   headline?: string;
   /** Shown in the left panel. */
@@ -68,7 +85,8 @@ export type CaseStudy = {
   tags: string[];
   /** Label and value pairs shown under the summary. */
   meta: [string, string][];
-  cover: { image?: string; video?: string };
+  /** `sound`: the video has a soundtrack, so it gets a "Play with sound" button. */
+  cover: { image?: string; video?: string; poster?: string; sound?: boolean };
   sections: CaseSection[];
 };
 
@@ -94,9 +112,9 @@ const scaffold = (): CaseSection[] => [
 ];
 
 /** Your edits go here, keyed by project slug (naya, gabaypoz, himmel, noot, camiguin-trip, latag). */
-const CASE_OVERRIDES: Record<string, Partial<Pick<CaseStudy, "layout" | "headline" | "date" | "summary" | "tags" | "meta" | "cover" | "sections">>> = {
+const CASE_OVERRIDES: Record<string, Partial<Pick<CaseStudy, "layout" | "headline" | "date" | "summary" | "tags" | "meta" | "numbered" | "cover" | "sections">>> = {
   naya: NAYA,
-  gabaypoz: {},
+  gabaypoz: GABAYPOZ,
   himmel: HIMMEL,
   noot: NOOT,
   "camiguin-trip": CAMIGUIN,
@@ -114,6 +132,7 @@ const build = (p: Project): CaseStudy => {
     slug,
     title: p.title,
     layout: o.layout,
+    numbered: o.numbered,
     headline: o.headline,
     date: o.date,
     summary: o.summary ?? ("description" in p ? p.description : ""),

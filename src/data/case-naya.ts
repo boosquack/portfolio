@@ -1,16 +1,19 @@
 import type { CaseStudy } from "@/data/case-studies";
 
 /**
- * Naya case study, structured after the Fallow page: narrative headings, short
- * paragraphs, bold lead-in lines, wide images. Written for a product engineer
- * and design lead role. Qualitative only: no scores, accuracy figures or usage
+ * Naya case study, told as problem, research, scoping, then decisions shown as
+ * before and after. Written for a product engineer and design lead role.
+ * The "before-" images are the console as of July 2026, re-run on demo data. Qualitative only: no scores, accuracy figures or usage
  * claims beyond what was actually run. Screenshot slots point at public/naya/*.png.
  */
-export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "tags" | "meta" | "sections">> = {
+export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "tags" | "meta" | "numbered" | "cover" | "sections">> = {
   headline: "One mother. One record. Every hand that cares for her.",
   date: "2025 to 2026",
+  numbered: true,
+  // the video made for Philippine Startup Challenge XI
+  cover: { video: "/naya/pitch.mp4", poster: "/naya/pitch-poster.jpg", sound: true },
   summary:
-    "A maternal care app for Filipino mothers and the clinician console that reads what she logs. I led the product, the design and the engineering decisions, from the first clinic interview to a beta.",
+    "A maternal health coordination ecosystem that keeps a Filipino mother connected to her care from pregnancy to postpartum, through a mobile app for her and a console for her provider. I led the product, the design and the engineering decisions, from the first clinic interview to a beta.",
   tags: ["Product", "Engineering", "Health"],
   meta: [
     ["Role", "Product Engineer & Design Lead"],
@@ -21,15 +24,24 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
   sections: [
     {
       id: "context",
-      label: "Context",
+      label: "Overview",
       blocks: [
         {
           kind: "p",
-          text: "Naya began as a thesis and grew into a product with two sides. Mothers get lessons, a daily log, a chat that knows her stage, and a line to her own midwife or doctor. Providers get a console that shows what she recorded between visits, and says plainly what that data can and cannot tell them.",
+          text: "Naya began as a thesis and grew into a maternal health ecosystem with two sides. Mothers get lessons, a daily log, a chat that knows her stage, and a line to her own midwife or doctor. Providers get a console that shows what she recorded between visits, and says plainly what that data can and cannot tell them.",
         },
         {
           kind: "p",
           text: "I owned it end to end: what to build, how it should look, and how it is wired, including the parts where the software decides what a clinician sees first.",
+        },
+        {
+          kind: "stats",
+          items: [
+            { value: "9", label: "partner clinics and health units" },
+            { value: "~30", label: "mothers in a one day trial" },
+            { value: "2", label: "midwives testing the console" },
+            { value: "Champion", label: "Philippine Startup Challenge XI, regional" },
+          ],
         },
       ],
     },
@@ -44,16 +56,19 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
         },
         {
           kind: "p",
-          text: "The product problem was two audiences sharing one record, where a wrong signal costs more than a missing one. I wrote it down as a three line brief.",
+          text: "The product problem was two audiences sharing one record, where a wrong signal costs more than a missing one. Neither side could be served at the other's expense.",
         },
         {
-          kind: "leads",
-          items: [
-            { lead: "Mothers.", text: "Calm, local in tone, and usable without a stable connection." },
-            { lead: "Providers.", text: "Quick to scan between patients, and honest about what the data can say." },
-            { lead: "Both.", text: "Never present a number as a diagnosis." },
+          kind: "tension",
+          heads: ["Mothers need", "Providers need"],
+          rows: [
+            ["Calm, local in tone, and usable without a stable connection.", "Something quick to scan between patients."],
+            ["How she feels stays hers to share.", "Bodily danger signs, so they can act on them."],
+            ["One place for what she already notices.", "No new place to type, and nothing that replaces their records."],
           ],
+          note: "For both: never present a number as a diagnosis.",
         },
+        { kind: "hmw", text: "show a provider what happens between visits, without claiming more than the data can?" },
       ],
     },
     {
@@ -66,19 +81,83 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
           text: "Nine partner clinics and health units shaped Naya through needs assessment interviews and walkthroughs. I looked closer at two of them, an OB's clinic and a government affiliated midwife clinic, and followed what staff actually do from intake to follow up.",
         },
         {
+          kind: "journey",
+          items: [
+            { title: "At home", text: "She notices, logs and remembers.", pain: "Nothing she records at home has anywhere to land." },
+            { title: "At the visit", text: "She brings lab results to each consult.", pain: "Sharing across providers is limited unless she consents." },
+            { title: "At the desk", text: "Staff write it down on paper.", pain: "Midwives and OBs collect different things, so one form fits neither." },
+            { title: "Afterwards", text: "Reports and claims go out.", pain: "Records are retyped for DOH visits, and PhilHealth claims are slow." },
+          ],
+        },
+        {
           kind: "leads",
           items: [
-            { lead: "Paper first.", text: "Both clinics keep records on paper, so nothing a mother logs at home has anywhere to land." },
             { lead: "Burned before.", text: "Earlier digitising attempts, an inaccurate OCR scan and a corrupted USB handoff, left staff cautious about anything that promises to replace their records." },
-            { lead: "Reporting is retyping.", text: "The midwife clinic retypes a month of records for visits from the DOH. The data exists, but only as handwriting." },
-            { lead: "Slow claims.", text: "PhilHealth claims go through a slow third party service, which adds waiting on top of the paperwork." },
-            { lead: "Different forms.", text: "Midwives and OBs collect different patient information, so one fixed form fits neither well." },
-            { lead: "Patients carry results.", text: "Mothers bring lab results to each consult and the provider decides whether to order new ones. Sharing across providers is limited unless the patient consents." },
           ],
         },
         {
           kind: "p",
           text: "Providers did not need another place to type. They needed what the mother already knows, in a form they could read quickly and trust, without it replacing the judgement they were trained to make.",
+        },
+      ],
+    },
+    {
+      id: "reframe",
+      label: "Reframe",
+      title: "Not another record system. The weeks between visits.",
+      blocks: [
+        {
+          kind: "p",
+          text: "A digital copy of the clinic's file was the obvious thing to build, and the thing these clinics had reason to distrust. The gap was somewhere else: everything that happens after she walks out, which no file was catching.",
+        },
+        {
+          kind: "flow",
+          lanes: [
+            {
+              name: "Today",
+              nodes: [
+                { label: "Visit", note: "Written on paper", tone: "data" },
+                { label: "Weeks at home", note: "Nothing lands anywhere", tone: "data" },
+                { label: "Next visit", note: "Recalled from memory", tone: "human" },
+              ],
+            },
+            {
+              name: "With Naya",
+              nodes: [
+                { label: "Visit", note: "Clinic keeps its records", tone: "data" },
+                { label: "She logs at home", note: "Vitals, symptoms, mood", tone: "data" },
+                { label: "Rules check it", note: "Danger signs flagged", tone: "rule" },
+                { label: "Provider reads it", note: "Before the next visit", tone: "human" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "scope",
+      label: "Scoping",
+      title: "Narrowing to what a provider would trust",
+      blocks: [
+        {
+          kind: "shift",
+          from: { title: "Taking over the clinic's records", chips: ["Scanning paper files", "Hospital referral view", "A score that diagnoses"] },
+          to: {
+            title: "Putting what she records in front of her provider",
+            items: [
+              { name: "Log", text: "Blood pressure, weight, mood, symptoms, water and appointments." },
+              { name: "Read", text: "A console that shows it between visits, labelled for what it is." },
+              { name: "Flag", text: "Danger signs from written rules, citing the reading." },
+              { name: "Learn", text: "Lessons matched to her week, each with a reason." },
+            ],
+          },
+        },
+        {
+          kind: "leads",
+          items: [
+            { lead: "For mothers.", text: "One place to log, learn and reach her own midwife or doctor." },
+            { lead: "For providers.", text: "Context before the visit, with no new form to fill in for her." },
+          ],
         },
       ],
     },
@@ -129,23 +208,145 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
     {
       id: "decisions",
       label: "Decisions",
-      title: "Five things the product refuses to say",
+      title: "Design decisions",
       blocks: [
         {
           kind: "p",
-          text: "Most of the design work was deciding what Naya should not claim. These five choices set its character.",
+          text: "Most of the work was deciding what Naya should not claim. These are the calls that set its character, with what came before.",
         },
+
+        { kind: "decision", title: "Who decides when to worry", tag: "Console", note: "From a model's score to a rule that shows its reading" },
+        {
+          kind: "stage",
+          label: "Before",
+          note: "AI risk score",
+          image: { src: "/naya/before-risk.png", alt: "Earlier patient page with an AI Health Risk Assessment showing High at 80 percent confidence" },
+          marks: [
+            { ok: false, text: "Trained on a public dataset, not validated on Filipino mothers" },
+            { ok: false, text: "Got only age and blood pressure from real app data. The other inputs were normal stand-ins" },
+            { ok: false, text: "Told the provider to act: immediate clinical review recommended" },
+          ],
+        },
+        { kind: "hmw", text: "raise an alarm that a provider can check for herself?" },
+        {
+          kind: "stage",
+          label: "Now",
+          note: "Danger signs from rules",
+          final: true,
+          image: { src: "/naya/console-risk.png", alt: "Danger signs panel listing each flag with the reading that caused it" },
+          marks: [
+            { ok: true, text: "WHO and DOH thresholds, written as rules and not learned" },
+            { ok: true, text: "Each flag points at the reading or symptom behind it" },
+            { ok: true, text: "The model score stays off until it can be retrained on consented local data" },
+          ],
+        },
+
+        { kind: "decision", title: "What the worklist says about a patient", tag: "Console", note: "From a risk colour to her own numbers" },
+        {
+          kind: "stage",
+          label: "Before",
+          note: "Low, moderate, high",
+          image: { src: "/naya/before-patients.png", alt: "Earlier patient list with a risk column and low, moderate and high filters" },
+          marks: [
+            { ok: true, text: "Quick to scan between patients" },
+            { ok: false, text: "Sorted people into tiers on the strength of that same model" },
+            { ok: false, text: "A colour said more than the data could" },
+          ],
+        },
+        {
+          kind: "stage",
+          label: "Now",
+          note: "Checkups and recent trend",
+          final: true,
+          image: { src: "/naya/console-patients.png", alt: "Patient list with last checkup, next checkup and recent trend" },
+          marks: [
+            { ok: true, text: "Last and next checkup for every patient" },
+            { ok: true, text: "A change in her own readings, stated as a number" },
+            { ok: true, text: "No risk score and no risk filter" },
+          ],
+        },
+
+        { kind: "decision", title: "A severe headache that scored nothing", tag: "Data", note: "A silent bug between the phone and the rules engine" },
+        {
+          kind: "p",
+          text: "Tracing every value from the screen where she enters it to the screen where a provider reads it turned up a fault that no screen would show. The app was overwriting how severe each symptom was.",
+        },
+        {
+          kind: "flow",
+          lanes: [
+            {
+              name: "Before",
+              nodes: [
+                { label: "Severe headache", note: "Catalog severity 4", tone: "data" },
+                { label: "App sends 2", note: "The default for every symptom", tone: "data" },
+                { label: "Rules engine", note: "Scores zero points", tone: "rule" },
+                { label: "No alert", tone: "human" },
+              ],
+            },
+            {
+              name: "Now",
+              nodes: [
+                { label: "Severe headache", note: "Catalog severity 4", tone: "data" },
+                { label: "App sends none", note: "Unless one was asked for", tone: "data" },
+                { label: "Rules engine", note: "Reads the catalog's 4", tone: "rule" },
+                { label: "Alert", tone: "human" },
+              ],
+            },
+          ],
+        },
+
+        { kind: "decision", title: "Learning without a trail", tag: "Mother app", note: "From a quest path to a hub she can browse" },
+        {
+          kind: "stage",
+          label: "Before",
+          note: "Quest path",
+          marks: [
+            { ok: false, text: "Lessons unlocked one at a time along a map" },
+            { ok: false, text: "Too intensive to keep feeding, so the code was removed" },
+          ],
+        },
+        {
+          kind: "stage",
+          label: "Now",
+          note: "Free browsing with a weekly path",
+          final: true,
+          phone: true,
+          image: { src: "/naya/app-learn.png", alt: "Learn tab with a week 22 path and lessons matched to her pregnancy" },
+          marks: [
+            { ok: true, text: "She picks what to read or watch" },
+            { ok: true, text: "A short weekly path built from her logs and stage" },
+            { ok: true, text: "Each suggestion carries a short reason" },
+          ],
+        },
+
+        { kind: "decision", title: "A home that carries her day", tag: "Mother app", note: "From a dashboard with a picture to today's state" },
+        {
+          kind: "stage",
+          label: "Before",
+          note: "Four tiles and a garden",
+          marks: [
+            { ok: false, text: "The garden looked the same on day 1 and day 200" },
+            { ok: false, text: "Points piled up with nothing to spend them on" },
+          ],
+        },
+        {
+          kind: "stage",
+          label: "Now",
+          note: "Today",
+          final: true,
+          phone: true,
+          image: { src: "/naya/app-home.png", alt: "Today tab with her pregnancy week, a calendar and what she has logged so far" },
+          marks: [
+            { ok: true, text: "What she has logged today is on the first screen" },
+            { ok: true, text: "Her pregnancy week and calendar sit with it" },
+            { ok: true, text: "Points now have a place to go, the seed and decor nook" },
+          ],
+        },
+
+        { kind: "h3", text: "Three more things it refuses to say" },
         {
           kind: "leads",
           items: [
-            {
-              lead: "Learning without a trail.",
-              text: "I considered a path of quests that unlocks one lesson at a time. I chose a free browsing Learning Hub with a weekly path built from her logs and stage, each suggestion carrying a short reason. A catalogue of 71 lessons needs browsing and filtering more than it needs a trail.",
-            },
-            {
-              lead: "Who decides when to worry.",
-              text: "I considered letting the risk model flag patients. I chose a separate rules engine for danger signs, based on WHO antenatal guidance and DOH references, and kept the model to prioritising content. A flag should point at the reading that caused it, and the rules do. The model's risk pill never recommends care and never drives the worklist order.",
-            },
             {
               lead: "Silence, not an all clear.",
               text: "I considered a green state that says nothing was found. I chose to render nothing at all when no threshold is crossed. The engine reads one day of logs, so the absence of a flag is not a clean bill of health, and the interface should not suggest it is.",
@@ -240,14 +441,12 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
         { kind: "h3", text: "Clinician console" },
         {
           kind: "p",
-          text: "A worklist showing each patient's checkup dates and recent trend, then a patient page with six tabs: Home Logs, Records, Background, Vitals, Labs and Vitamins. A sticky bar keeps the patient's name in view while scrolling. SOAP notes, prescriptions and medical certificates share one chronological list. Midwives and nurses can write prescriptions, and certificates stay with physicians.",
+          text: "Each patient page has six tabs: Home Logs, Records, Background, Vitals, Labs and Vitamins. A sticky bar keeps the patient's name in view while scrolling. SOAP notes, prescriptions and medical certificates share one chronological list. Midwives and nurses can write prescriptions, and certificates stay with physicians.",
         },
         {
           kind: "slots",
           items: [
-            { src: "naya/console-patients.png", label: "Patients list", ratio: "16 / 10" },
             { src: "naya/console-home-logs.png", label: "Home Logs", ratio: "16 / 10" },
-            { src: "naya/console-risk.png", label: "Danger signs", ratio: "16 / 10" },
             { src: "naya/console-records.png", label: "Records", ratio: "16 / 10" },
           ],
           caption: "Screens use seeded demo patients.",
@@ -273,6 +472,21 @@ export const NAYA: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "ta
         {
           kind: "p",
           text: "This was a feasibility study, so I am not reporting scores. Nobody used Naya on their own, since the team decided who tried it. The midwives used demo data, not real patients, and the partner clinics shaped the product but did not run it. Real use in a clinic is the next test.",
+        },
+      ],
+    },
+    {
+      id: "reflection",
+      label: "Reflection",
+      title: "What I would carry forward",
+      blocks: [
+        {
+          kind: "reflect",
+          items: [
+            { title: "Find the real problem first", text: "Providers did not need another place to type. Once that was clear, a lot of features either followed from it or dropped off the list." },
+            { title: "Data has to earn its claim", text: "A model can print a confident percentage from two real inputs. Showing the reading behind a flag is worth more than the score." },
+            { title: "Follow a value all the way", text: "The severity bug sat between an app and a rules engine that each looked fine. I trace a value end to end before trusting either side." },
+          ],
         },
       ],
     },

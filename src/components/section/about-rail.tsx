@@ -64,6 +64,9 @@ export default function AboutRail() {
               className="ap-shot"
               style={{
                 zIndex: leaving ? n + 1 : n - d,
+                objectFit: p.tone ? "contain" : undefined,
+                objectPosition: p.position,
+                background: p.tone,
                 transform: leaving ? "translateX(-100%)" : `translateX(${slot.x}%) scale(${slot.s})`,
                 opacity: leaving ? 0 : slot.o,
               }}

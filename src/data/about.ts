@@ -24,12 +24,12 @@ export const ABOUT_WORDS = {
 } as const;
 
 export const ABOUT_BIO =
-  "I'm a computer science student in General Santos City, building where design and engineering meet. Right now that means Naya, a maternal care app I design and build, and Project GabayPoz, a community system that helps students find programs and funding.";
+  "I'm a computer science student in General Santos City, building where design and engineering meet. Right now that means Naya, a maternal health ecosystem I design and build, and Project GabayPoz, a community system that helps students find programs and funding.";
 
 export const ABOUT_STORY = {
   starter: "From nutrition to code",
   paragraphs: [
-    "I started in Nutrition and Dietetics at PUP in Manila, then switched to computer science and came back home to General Santos. Since then I have been building the products I care about, from a maternal care app to a community system for students.",
+    "I started in Nutrition and Dietetics at PUP in Manila, then switched to computer science and came back home to General Santos. Since then I have been building the products I care about, from a maternal health ecosystem to a community system for students.",
     "Along the way I have competed in hackathons, interned in data and AI, and led the computer science student org at STI.",
   ],
   /** Tilted prints on the board beside the text. */

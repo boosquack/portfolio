@@ -102,11 +102,11 @@ Typical reference-site audit flow: `firecrawl map`/`crawl` to enumerate pages â†
 
 ## noot case study
 - Content: `src/data/case-noot.ts`; media in `public/noot/` (cover, one clip + poster per section). `public/videos/noot-walkthrough.mp4` is the home card.
-- It uses `layout: "experiment"` (2026-12-11, owner request): the rounded playground sheet from kushbothra.com with a split header, no rail, and `case-clip.tsx` panels that grow in on scroll. EXPERIMENT SHEET block at the end of `globals.css`. Other case studies keep the rail layout.
+- noot, Camiguin Trip and latag use the same full-page rail layout as Naya and Himmel (2026-12-13, owner request: no grey surround or modal-like sheet). Do not set `layout: "experiment"` on them again unasked. `case-clip.tsx` panels still grow in on scroll.
 - Framed as the owner's solo project (2026-12-11, owner request: no "redesign/study" wording, no tool credit on the page). No reference link on the page (owner removed it 2026-12-11); do not re-add it unasked. Do not claim a team, users, shipping or React: the demo is a single HTML page on sample data.
 
 ## Camiguin Trip case study
-- Content: `src/data/case-camiguin.ts` (`layout: "experiment"`, like noot); media in `public/camiguin/` (cover, three 8:5 clips with posters, two stills).
+- Content: `src/data/case-camiguin.ts` (rail layout, like noot); media in `public/camiguin/` (cover, three 8:5 clips with posters, two stills).
 - It is a prototype for an upcoming trip. Do not claim syncing, offline/PWA, live data or bookings that are not made. Keep the Phili '26 and @patrickdcz credits.
 
 ## Project thumbnails
@@ -121,3 +121,4 @@ Typical reference-site audit flow: `firecrawl map`/`crawl` to enumerate pages â†
 - Delivery tracking table (`delivery-table.tsx` + `.css`, rows in `src/data/delivery-table.ts`): full width below the two columns, recreated from a clip the owner supplied; all data is made up and captioned as sample data. Add the original designer's name to the caption once known.
 - Studio intro (`neu-intro.tsx` + `.css`): full width under the delivery table at the bottom of the wall, motion recreated from a clip of neuperception.com that the owner supplied. Headline is the owner's; pictures are stills of the other playground pieces (`public/experiments/intro/`), no case-study work. Keep the visible "Motion after Neu Perception" credit; do not add their images, name or copy.
 - The ASCII hover menu is Teri Shim's design (terishim.com/playground), recreated in our code. Keep its visible credit. Do not add other people's clips or projects as the owner's work.
+- Phone and tablet nav (`mobile-nav.tsx` + `.css`, 2026-12-13, owner request): below 1024px a top pill and dropdown card after terishim.com replaces the old bottom bar. Contacts in the card match the sidebar; do not add availability claims the owner has not made.

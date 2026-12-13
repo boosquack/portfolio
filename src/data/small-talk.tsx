@@ -19,7 +19,7 @@ export const SMALL_TALK: SmallTalkItem[] = [
     q: "What are you working on right now?",
     a: [
       naya
-        ? `Naya, a maternal care app with daily health tracking, currently in beta. I also volunteer with Data Engineering Pilipinas on Gabaypoz, a data project that helps students in Pozorrubio find fitting college programs.`
+        ? `Naya, a maternal health ecosystem that connects mothers to their care from pregnancy to postpartum, currently in beta. I also volunteer with Data Engineering Pilipinas on Gabaypoz, a data project that helps students in Pozorrubio find fitting college programs.`
         : "Always something small and useful.",
     ],
   },

@@ -1,9 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import fs from "node:fs";
 import path from "node:path";
+import { Check, X } from "lucide-react";
 import { CASE_STUDIES, type Block, type CaseStudy } from "@/data/case-studies";
 import { DATA } from "@/data/resume";
 import CaseClip from "./case-clip";
+import CaseFilm from "./case-film";
 import { himmelSans, himmelScript, himmelSerif, plexMono, plexSans } from "./case-fonts";
 
 const SPECIMEN_FONT: Record<string, string> = {
@@ -23,7 +25,7 @@ const hasPublicFile = (src: string) => {
   }
 };
 
-function renderBlock(b: Block, i: number) {
+function renderBlock(b: Block, i: number, blocks: Block[]) {
   switch (b.kind) {
     case "p":
       return (
@@ -172,6 +174,128 @@ function renderBlock(b: Block, i: number) {
           ))}
         </ul>
       );
+    case "tension":
+      return (
+        <div key={i} className="case-tension">
+          <table>
+            <thead>
+              <tr>
+                {b.heads.map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.rows.map(([x, y]) => (
+                <tr key={x}>
+                  <td>{x}</td>
+                  <td>{y}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {b.note && <p>{b.note}</p>}
+        </div>
+      );
+    case "journey":
+      return (
+        <ol key={i} className="case-journey">
+          {b.items.map((s, n) => (
+            <li key={s.title}>
+              <span className="case-mono">Step {n + 1}</span>
+              <strong>{s.title}</strong>
+              <p>{s.text}</p>
+              <div>
+                <span className="case-mono">Pain point</span>
+                <p>{s.pain}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+    case "shift":
+      return (
+        <div key={i} className="case-shift">
+          <div>
+            <span className="case-mono">From</span>
+            <strong>{b.from.title}</strong>
+            <ul className="case-shift-chips">
+              {b.from.chips.map((c) => (
+                <li key={c}>
+                  <s>{c}</s>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <span className="case-mono">To</span>
+            <strong>{b.to.title}</strong>
+            <dl>
+              {b.to.items.map((t) => (
+                <div key={t.name}>
+                  <dt>{t.name}</dt>
+                  <dd>{t.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      );
+    case "hmw":
+      return (
+        <p key={i} className="case-hmw">
+          <strong>How might we</strong> {b.text}
+        </p>
+      );
+    case "decision": {
+      const n = blocks.slice(0, i + 1).filter((x) => x.kind === "decision").length;
+      return (
+        <header key={i} className="case-decision">
+          <h3>
+            Decision {n}: {b.title}
+          </h3>
+          <p>
+            <span>{b.tag}</span>
+            {b.note}
+          </p>
+        </header>
+      );
+    }
+    case "stage":
+      return (
+        <div key={i} className="case-stage" data-final={b.final || undefined} data-phone={b.phone || undefined} data-bare={!b.image || undefined}>
+          {b.image && <img src={b.image.src} alt={b.image.alt} loading="lazy" />}
+          <div>
+            <p className="case-stage-head">
+              <strong>{b.label}</strong> <span>{b.note}</span>
+            </p>
+            <ul>
+              {b.marks.map((m) => (
+                <li key={m.text} data-ok={m.ok}>
+                  {m.ok ? <Check aria-label="Worked:" /> : <X aria-label="Problem:" />}
+                  <span>{m.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+    case "reflect":
+      return (
+        <ol key={i} className="case-reflect">
+          {b.items.map((r, n) => (
+            <li key={r.title}>
+              <span className="case-mono">{String(n + 1).padStart(2, "0")}</span>
+              <div>
+                <strong>{r.title}</strong>
+                <p>{r.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
     case "slots":
       return (
         <figure key={i} className="case-slots" data-count={b.items.length}>
@@ -225,7 +349,9 @@ function Cover({ study }: { study: CaseStudy }) {
   if (!cover.video && !cover.image) return null;
   return (
     <div className="case-cover">
-      {cover.video ? (
+      {cover.video && cover.sound ? (
+        <CaseFilm src={cover.video} poster={cover.poster} label={`${study.title} pitch video`} />
+      ) : cover.video ? (
         <video src={cover.video} muted loop autoPlay playsInline aria-label={`${study.title} demo`} />
       ) : (
         <img src={cover.image} alt={`${study.title} cover`} />
@@ -272,6 +398,12 @@ export default function CaseContent({ study }: { study: CaseStudy }) {
         <Cover study={study} />
         {study.sections.map((s, i) => (
           <section key={s.id} id={`${study.slug}-${s.id}`} className="case-section">
+            {i > 0 && study.numbered && (
+              <p className="case-eyebrow">
+                <span>{String(i).padStart(2, "0")}</span>
+                {s.label}
+              </p>
+            )}
             {i > 0 && <h2 className="case-h2">{s.title ?? s.label}</h2>}
             {s.blocks.map(renderBlock)}
           </section>

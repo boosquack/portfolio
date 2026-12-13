@@ -57,6 +57,19 @@ export type Block =
   | { kind: "stage"; label: string; note: string; final?: boolean; phone?: boolean; image?: { src: string; alt: string }; marks: { ok: boolean; text: string }[] }
   /** Numbered takeaways. */
   | { kind: "reflect"; items: { title: string; text: string }[] }
+  /** Picture blocks, drawn in components/case/case-figures.tsx. */
+  | { kind: "timeline"; items: { title: string; pain: string; art: "home" | "visit" | "desk" | "report" }[] }
+  | { kind: "bars"; items: { value: number; display: string; label: string; strong?: boolean }[]; caption: string }
+  | { kind: "scope"; items: { title: string; note: string; focus?: boolean }[]; caption: string }
+  | { kind: "demo"; n: string; title: string; text: string; src: string; poster: string; phone?: boolean }
+  | { kind: "story"; src: string; title: string; caption?: string }
+  | { kind: "map"; steps: { title: string; phone?: boolean; shots: { src: string; alt: string }[]; rules?: string[] }[]; stack: string[] }
+  | { kind: "people"; groups: { count: number; label: string; result: string }[] }
+  | { kind: "roadmap"; items: { when: string; title: string }[] }
+  | { kind: "donut"; total: string; unit: string; items: { pct: number; label: string }[] }
+  | { kind: "cards"; cols: 2 | 3 | 4; items: { icon: string; title: string; text?: string; no?: boolean }[] }
+  | { kind: "versus"; sides: { title: string; ok: boolean; chat: { me?: boolean; text: string; source?: string }[] }[] }
+  | { kind: "hotspots"; src: string; alt: string; spots: { x: number; y: number; name: string; goes: string }[]; caption: string }
   /** Screenshot slots. Drop a file at `public/<src>` and it replaces the placeholder on its own. */
   | { kind: "slots"; items: { src: string; label: string; ratio?: string }[]; caption?: string };
 

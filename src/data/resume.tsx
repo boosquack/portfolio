@@ -164,17 +164,6 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Gabaypoz",
-      href: "https://tpp.dataengineering.ph/project-gabaypoz#timeline",
-      dates: "August 2026",
-      status: undefined,
-      active: true,
-      description:
-        "Exploring the best-fit college programs for Pozorrubians. An end-to-end data project by Data Engineering Pilipinas with the SK Federation of Pozorrubio and Millennials PH Pangasinan.",
-      image: "/thumbs/gabaypoz.jpg",
-      video: "",
-    },
-    {
       title: "Himmel",
       href: "",
       dates: "2026",
@@ -183,28 +172,6 @@ export const DATA = {
       description:
         "A consent-based family memory archive for OFW families. People record their stories and voice while they are alive, so the ones they love have them when it matters.",
       image: "/thumbs/himmel.jpg",
-      video: "",
-    },
-    {
-      title: "noot",
-      href: "",
-      dates: "2026",
-      status: "Solo project",
-      active: true,
-      description:
-        "A workday app built around the person clocking in, with a Philippine calendar of holidays and pay days.",
-      image: "/thumbs/noot.jpg",
-      video: "",
-    },
-    {
-      title: "Camiguin Trip",
-      href: "",
-      dates: "2026",
-      status: "Family trip",
-      active: true,
-      description:
-        "A phone web app for our first family trip: the five day plan, tickets and who paid for what, in one place.",
-      image: "/thumbs/camiguin-trip.jpg",
       video: "",
     },
     {
@@ -225,6 +192,39 @@ export const DATA = {
         "Groq",
       ],
       image: "/thumbs/latag.jpg",
+      video: "",
+    },
+    {
+      title: "Camiguin Trip",
+      href: "",
+      dates: "2026",
+      status: "Family trip",
+      active: true,
+      description:
+        "A phone web app for our first family trip: the five day plan, tickets and who paid for what, in one place.",
+      image: "/thumbs/camiguin-trip.jpg",
+      video: "",
+    },
+    {
+      title: "noot",
+      href: "",
+      dates: "2026",
+      status: "Solo project",
+      active: true,
+      description:
+        "A workday app built around the person clocking in, with a Philippine calendar of holidays and pay days.",
+      image: "/thumbs/noot.jpg",
+      video: "",
+    },
+    {
+      title: "Gabaypoz",
+      href: "https://tpp.dataengineering.ph/project-gabaypoz#timeline",
+      dates: "August 2026",
+      status: undefined,
+      active: true,
+      description:
+        "Exploring the best-fit college programs for Pozorrubians. An end-to-end data project by Data Engineering Pilipinas with the SK Federation of Pozorrubio and Millennials PH Pangasinan.",
+      image: "/thumbs/gabaypoz.jpg",
       video: "",
     },
   ],

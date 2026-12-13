@@ -89,6 +89,8 @@ export default function CaseSheet({
       ref={sheet}
       data-layout={layout}
       className="case-sheet"
+      // lets the info panel stop above the section guide (see .case-panel)
+      style={{ "--rail-count": sections.length } as React.CSSProperties}
       data-enter={intercepted ? "pending" : undefined}
       data-smooth-scroll-ignore=""
       role={intercepted ? "dialog" : undefined}

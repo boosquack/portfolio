@@ -1,19 +1,17 @@
 import type { CaseStudy } from "@/data/case-studies";
 
 /**
- * Himmel case study, shaped like the Naya page: narrative headings, short
- * paragraphs, bold lead-in lines, phone screens. My part was the design (the
- * scrapbook look and how the AI shows up in it), so the AI section describes the
- * team's pipeline from the public repo and says whose work it is. Qualitative
- * only: no scores or usage claims. Every fact here comes from the repo
+ * Himmel case study, told mostly in pictures. My part was the design (the scrapbook look and how the
+ * AI shows up in it), so the AI section describes the team's pipeline from the public repo and says
+ * whose work it is. Qualitative only: no scores or usage claims. Every fact here comes from the repo
  * (README, docs/DESIGN.md, ADRs, apps/web/src/ai, eval/) or from the brief.
- * Screens are the Figma mockups at public/himmel/*.png (placeholder copy).
+ * Screens are the Figma mockups at public/himmel/*.png (placeholder copy); the demo clips are made
+ * from those mockups with taps and transitions.
  */
 export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "tags" | "meta" | "sections">> = {
   headline: "A scrapbook that only remembers what they said.",
   date: "September 2026",
-  summary:
-    "A consent-based family memory archive for Filipino families, entered in AppCon 2026. Families record a loved one's stories and voice while they are alive, and the archive becomes a memorial when the time comes. My part was the design: a scrapbook that feels like a journal, and how the AI shows up inside it.",
+  summary: "A consent-based family memory archive for Filipino families, entered in AppCon 2026. My part was the design.",
   tags: ["Design", "AI", "OFW families"],
   meta: [
     ["Role", "Product Designer, UI and AI experience"],
@@ -26,13 +24,15 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       id: "context",
       label: "Context",
       blocks: [
+        { kind: "p", text: "Record a loved one while they are alive. When the time comes, the same archive becomes their memorial." },
         {
-          kind: "p",
-          text: "Himmel is a family memory archive. While someone is alive, the family records their stories, their voice and their recipes. When the time comes, the same archive becomes a memorial that visitors open by scanning a QR code at the wake, the lamay.",
-        },
-        {
-          kind: "p",
-          text: "It was our entry to AppCon 2026, whose theme was AI-Assisted Digital Immortality. I designed how it looks and feels, and how the AI appears inside it. The team built the app and the AI pipeline, and the code is public.",
+          kind: "cards",
+          cols: 3,
+          items: [
+            { icon: "mic", title: "While they are here", text: "Stories, voice and recipes" },
+            { icon: "check", title: "The family reviews", text: "Only reviewed memories can be searched" },
+            { icon: "sun", title: "When the time comes", text: "It plays back as a recap of their life" },
+          ],
         },
         {
           kind: "links",
@@ -48,24 +48,38 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       label: "Problem",
       title: "Digital immortality has a creepy default",
       blocks: [
+        { kind: "p", text: "An AI that talks like them puts invented words in the mouth of someone who can no longer object." },
         {
-          kind: "p",
-          text: "The brief invited an AI that keeps a person present after they are gone. The easy version is a chatbot that talks like them. For a grieving family that is the wrong thing to build, because it puts invented words in the mouth of someone who can no longer object.",
+          kind: "versus",
+          sides: [
+            {
+              title: "The easy version",
+              ok: false,
+              chat: [
+                { me: true, text: "Nanay, are you there?" },
+                { text: "Yes, anak. I am right here." },
+              ],
+            },
+            {
+              title: "Himmel",
+              ok: true,
+              chat: [
+                { me: true, text: "Where did she live most of her life?" },
+                { text: "Nanay lived most of her life in the province of Sarangani.", source: "from them" },
+                { me: true, text: "What was her wedding day like?" },
+                { text: "Hindi pa alam." },
+              ],
+            },
+          ],
         },
+        { kind: "p", text: "Made for families split by distance, where someone abroad can lose a parent before the questions are asked." },
         {
-          kind: "p",
-          text: "The team took a different line. Capture a person while they can still say things, label everything by who said it, and let the AI organise and search without ever speaking for them. We aimed it at families split by distance, where a parent or a child abroad can lose someone before anyone has asked the questions.",
-        },
-        {
-          kind: "p",
-          text: "That left design with three jobs.",
-        },
-        {
-          kind: "leads",
+          kind: "cards",
+          cols: 3,
           items: [
-            { lead: "Warm.", text: "It should feel like a family scrapbook kept on the kitchen table, never like software." },
-            { lead: "Honest.", text: "Every word shows where it came from, and the product says so plainly when nothing was recorded." },
-            { lead: "Quiet.", text: "Every screen has to be safe to open in a hospital room or at a lamay, so nothing asks for attention." },
+            { icon: "heart", title: "Warm", text: "A family scrapbook, never software" },
+            { icon: "shield", title: "Honest", text: "Every word shows where it came from" },
+            { icon: "moon", title: "Quiet", text: "Safe to open in a hospital room or at a lamay" },
           ],
         },
       ],
@@ -76,20 +90,14 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       title: "A scrapbook, a flower and a hero",
       blocks: [
         {
-          kind: "p",
-          text: "The name carries two things. Himmel is the hero in Frieren: Beyond Journey's End, a story that begins after he is gone, when someone realises how little she asked him while he was there. It is also the German word for sky.",
-        },
-        {
-          kind: "p",
-          text: "That gave me the mood. The app is the thing you wish you had before the person was gone, and the colour that carries it is sky blue. The team's first visual direction already named the sky and his hair as the signature blue.",
-        },
-        {
-          kind: "p",
-          text: "The flower is the mark. It is a hand-drawn blue flower with a small orange heart, and it appears on the splash, beside every handwritten title, and as the doorway to ask himmel. It is the only decoration that repeats. Everything else on screen is a found object, like a camera, a cassette, a postcard or a candle, the things a family keeps.",
-        },
-        {
-          kind: "p",
-          text: "The other half of the idea is the journal. Nothing in Himmel looks like a form or a feed. You add to it the way you would add to a scrapbook, by taping something in.",
+          kind: "cards",
+          cols: 4,
+          items: [
+            { icon: "book", title: "The hero", text: "Himmel from Frieren, whose story begins after he is gone" },
+            { icon: "sun", title: "The sky", text: "Himmel is German for sky, so the colour is sky blue" },
+            { icon: "flower", title: "The flower", text: "Hand drawn, the only decoration that repeats" },
+            { icon: "journal", title: "The journal", text: "No forms or feeds. You tape something in" },
+          ],
         },
       ],
     },
@@ -99,33 +107,50 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       title: "Home is a table, not a menu",
       blocks: [
         {
-          kind: "p",
-          text: "Home is a collage of real objects on warm paper with a faint dot grid. A camera opens capture, stacked polaroids open the archive, a map opens today's question, the flower opens ask himmel, a postcard opens memories from others, and a candle opens the memorial, for the steward only. Each object wears a paper sticker in handwriting, and each object is the button.",
-        },
-        {
-          kind: "p",
-          text: "Objects are scattered and tilted a few degrees either way, but every tap target stays at least 64 pixels and none overlaps another. The memorial itself is an old CRT television with one button, and switching it on means typing the person's name.",
-        },
-        {
-          kind: "leads",
-          items: [
-            { lead: "Depth comes from paper.", text: "Objects are cut-out photos with a soft drop shadow, polaroids get a lighter one, and stickers and torn cards get a hairline, so each looks placed on the table. Inputs, buttons and chips stay flat." },
-            { lead: "Handwriting for short things only.", text: "Homemade Apple is for titles, stickers and captions, never for paragraphs, labels or errors. Newsreader carries the stories and Inter carries the controls." },
-            { lead: "One action colour.", text: "A soft sky blue marks every primary button, with a deeper tint for pressed and selected. The flower's blue belongs to the mark, and red appears only while recording." },
-            { lead: "Lowercase and gentle.", text: "Labels are lowercase in English and Filipino, and the voice is a quiet we." },
-            { lead: "Sheets over sky.", text: "Sign in, sign up and consent rise as white sheets with rounded tops over a soft-focus photo of sky, water and moss. That photo is the only blur in the product, so the serious steps feel set apart." },
+          kind: "hotspots",
+          src: "/himmel/home.png",
+          alt: "Home screen: a collage of a camera, polaroids, a map, a flower, a postcard and a candle",
+          caption: "Each object is the button. No tab bar.",
+          spots: [
+            { x: 25, y: 23, name: "Camera", goes: "captures a memory" },
+            { x: 72, y: 30, name: "Polaroids", goes: "open the archive" },
+            { x: 33, y: 46, name: "Map", goes: "asks today's question" },
+            { x: 76, y: 58, name: "Flower", goes: "asks himmel" },
+            { x: 27, y: 71, name: "Postcard", goes: "holds memories from others" },
+            { x: 75, y: 80, name: "Candle", goes: "opens the memorial, for the steward only" },
           ],
         },
+        { kind: "demo", phone: true, n: "01", title: "Capture", text: "Pick the cassette and answer one question at a time.", src: "/himmel/demo-capture.mp4", poster: "/himmel/demo-capture.jpg" },
         {
-          kind: "slots",
+          kind: "cards",
+          cols: 3,
           items: [
-            { src: "himmel/home.png", label: "Home, the collage that replaces a menu", ratio: "9 / 19" },
-            { src: "himmel/capture.png", label: "Capture: cassette, postcard and polaroid", ratio: "9 / 19" },
-            { src: "himmel/postcards.png", label: "Postcards from family, taped to the wall", ratio: "9 / 19" },
-            { src: "himmel/memorial.png", label: "Memorial, an old television and one button", ratio: "9 / 19" },
+            { icon: "image", title: "Depth from paper", text: "Cut-out objects and soft shadows. Controls stay flat" },
+            { icon: "pen", title: "Handwriting, briefly", text: "Titles, stickers and captions only" },
+            { icon: "spark", title: "One action colour", text: "Soft sky blue. Red only while recording" },
+            { icon: "chat", title: "Gentle voice", text: "Lowercase, in English and Filipino" },
+            { icon: "lock", title: "Sheets over sky", text: "Sign in and consent feel set apart" },
+            { icon: "check", title: "Easy to tap", text: "Targets of 64 pixels or more, never overlapping" },
           ],
-          caption: "Found objects as navigation: home, capture, the postcard wall and the memorial entry.",
         },
+      ],
+    },
+    {
+      id: "memorial",
+      label: "Memorial",
+      title: "A life, played back",
+      blocks: [
+        { kind: "p", text: "Like a Spotify Wrapped for a whole life: their memories and the ones other people share, in one recap for family, friends and loved ones." },
+        {
+          kind: "cards",
+          cols: 3,
+          items: [
+            { icon: "journal", title: "Their memories", text: "Life moments, their own words and voice, recipes and lessons" },
+            { icon: "people", title: "Shared by others", text: "Added by family and friends, approved first, labelled About them" },
+            { icon: "heart", title: "For loved ones", text: "Opened at the lamay by QR or link, no account needed" },
+          ],
+        },
+        { kind: "story", src: "/himmel/memorial-wrapped.html", title: "The memorial recap for a demo family, as tap-through stories", caption: "My concept for the recap, with a demo family. Tap to move, hold to pause. The live app plays a simpler scrolling version for now." },
       ],
     },
     {
@@ -133,10 +158,6 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       label: "System",
       title: "Ink on warm paper",
       blocks: [
-        {
-          kind: "p",
-          text: "The palette is ink on warm paper, one soft blue for actions, and the flower's cobalt and orange as the signature. Each colour has one job. The bar below shows rough proportions, not measured ones.",
-        },
         {
           kind: "palette",
           items: [
@@ -153,10 +174,6 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
           ],
         },
         {
-          kind: "p",
-          text: "Three families, each with one job. Handwriting is the family's voice, a serif is the storyteller, and a plain sans is the utility.",
-        },
-        {
           kind: "specimen",
           items: [
             { face: "himmel-script", name: "Homemade Apple", weights: "400", role: "Titles, stickers, captions, the wordmark", sample: "Himmel" },
@@ -164,9 +181,13 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
             { face: "himmel-sans", name: "Inter", weights: "400 · 500", role: "Headers, labels, buttons, chips", sample: "save for review" },
           ],
         },
+        { kind: "h3", text: "The design doc audited my own mockups" },
         {
-          kind: "p",
-          text: "Writing the design doc doubled as an audit of my own mockups. The very light grey helper links in Figma failed contrast, so the doc replaces them with a muted ink that reads at 5.8 to 1 on paper. White text on the soft red record button reaches only 3 to 1, so that label is ink.",
+          kind: "stats",
+          items: [
+            { value: "5.8 : 1", label: "Muted ink replaced grey helper links that failed contrast" },
+            { value: "3 : 1", label: "White on the soft red button was too faint, so its label is ink" },
+          ],
         },
       ],
     },
@@ -176,62 +197,51 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       title: "The AI stays in the margins",
       blocks: [
         {
-          kind: "p",
-          text: "The AI does three jobs and no fourth. It turns what people record into organised notes that cite their source. It finds those notes again when someone asks. It drafts short captions for the memorial. It never speaks as the person.",
+          kind: "cards",
+          cols: 4,
+          items: [
+            { icon: "journal", title: "Organise", text: "Recordings into notes that cite their source" },
+            { icon: "search", title: "Find", text: "Those notes again when someone asks" },
+            { icon: "pen", title: "Caption", text: "Short drafts for the memorial" },
+            { icon: "ban", title: "Speak as them", text: "Never", no: true },
+          ],
         },
-        {
-          kind: "p",
-          text: "I designed where each job shows up and what the screen must admit. The engineering belongs to the team, and the repo is open if you want to read it. This is how the pipeline works, in two lanes.",
-        },
+        { kind: "demo", phone: true, n: "02", title: "Ask himmel", text: "Answers in the third person, from what was recorded.", src: "/himmel/demo-ask.mp4", poster: "/himmel/demo-ask.jpg" },
+        { kind: "p", text: "I designed where the AI shows up and what each screen must admit. The team built the pipeline." },
         {
           kind: "flow",
           lanes: [
             {
               name: "Capture to archive",
               nodes: [
-                { label: "Voice, text or photo", note: "Recorded on the steward's phone", tone: "data" },
-                { label: "Transcribe", note: "Taglish speech, with timestamps", tone: "model" },
-                { label: "Extract", note: "Stories and recipes, each citing its lines", tone: "model" },
-                { label: "Check", note: "Quantities must match word for word, uncited items drop", tone: "rule" },
-                { label: "Family review", note: "Only reviewed items become searchable", tone: "human" },
+                { label: "Voice, text or photo", note: "On the steward's phone", tone: "data" },
+                { label: "Transcribe", note: "Taglish, timestamped", tone: "model" },
+                { label: "Extract", note: "Each item cites its lines", tone: "model" },
+                { label: "Check", note: "Uncited items drop", tone: "rule" },
+                { label: "Family review", note: "Then searchable", tone: "human" },
               ],
             },
             {
               name: "Ask himmel",
               nodes: [
-                { label: "Question", note: "Role-play and voice requests are refused first", tone: "rule" },
-                { label: "Retrieve", note: "Closest reviewed items this person may see", tone: "model" },
-                { label: "Enough?", note: "If not, Hindi pa alam, with no model call", tone: "rule" },
-                { label: "Answer", note: "Third person, every sentence cites an item", tone: "model" },
-                { label: "Verify", note: "Uncited sentences dropped, quote marks only for real quotes", tone: "rule" },
+                { label: "Question", note: "Role-play refused", tone: "rule" },
+                { label: "Retrieve", note: "Reviewed items only", tone: "model" },
+                { label: "Enough?", note: "If not, Hindi pa alam", tone: "rule" },
+                { label: "Answer", note: "Cites every sentence", tone: "model" },
+                { label: "Verify", note: "Uncited lines dropped", tone: "rule" },
               ],
             },
           ],
         },
         {
-          kind: "leads",
+          kind: "cards",
+          cols: 4,
           items: [
-            { lead: "Speech.", text: "Whisper large v3 on Groq, for Taglish with segment timestamps." },
-            { lead: "Text.", text: "gpt-oss-120b on Groq for extraction and grounded answers, with Gemini 2.5 Flash-Lite as the fallback and as the reader of photos." },
-            { lead: "Search.", text: "Gemini embeddings at 768 dimensions, stored in Postgres with pgvector on Neon." },
-            { lead: "Swappable.", text: "Every model ID is an environment variable, so each can be replaced without changing code. Embeddings must stay at 768 dimensions." },
-            { lead: "Photos.", text: "The model describes what is visible and what is missing, then proposes questions the family can answer. It may never name a person from a face, and a filter drops any name the family has not already supplied." },
+            { icon: "mic", title: "Speech", text: "Whisper large v3 on Groq" },
+            { icon: "book", title: "Text", text: "gpt-oss-120b on Groq, Gemini 2.5 Flash-Lite as fallback" },
+            { icon: "search", title: "Search", text: "Gemini embeddings in Postgres with pgvector" },
+            { icon: "camera", title: "Photos", text: "Describes and asks. Never names a face" },
           ],
-        },
-        {
-          kind: "quote",
-          text: "Himmel won't fill in missing details.",
-          by: "Line on the ask himmel screen",
-        },
-        {
-          kind: "slots",
-          items: [
-            { src: "himmel/record.png", label: "The interview, one question at a time", ratio: "9 / 19" },
-            { src: "himmel/adding-a-photo.png", label: "Adding a photo with its story", ratio: "9 / 19" },
-            { src: "himmel/archive.png", label: "Archive, with provenance chips on every memory", ratio: "9 / 19" },
-            { src: "himmel/ask-himmel.png", label: "ask himmel, answers with their sources", ratio: "9 / 19" },
-          ],
-          caption: "Where the AI meets people: the interview, adding a photo, the archive and ask himmel.",
         },
       ],
     },
@@ -241,34 +251,17 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       title: "Five lines we drew",
       blocks: [
         {
-          kind: "p",
-          text: "Most of the work was deciding what Himmel should refuse to do. These five set its character. The team made them together, and the design had to hold each one.",
-        },
-        {
-          kind: "leads",
+          kind: "cards",
+          cols: 3,
           items: [
-            {
-              lead: "Representation, not replica.",
-              text: "Himmel refuses role-play, first-person impersonation and voice cloning. It talks about a person in the third person and shares only what real people recorded. First person appears only inside a verbatim quote of their own recorded words.",
-            },
-            {
-              lead: "Hindi pa alam is an answer.",
-              text: "When nothing reviewed supports a reply, Himmel says Hindi pa alam, not yet known, in the same white bubble as any other answer. It is never styled as an error. While the person is alive it can turn that gap into a question for the next interview.",
-            },
-            {
-              lead: "Provenance never blurs.",
-              text: "What the person said is marked from them. What family and visitors add is marked about them. Answers group their sources under those two headings, and no AI sentence appears without a source.",
-            },
-            {
-              lead: "No streaks, no counts.",
-              text: "There are no streaks, no gamification and no notification nudges, and the visitor flow ends on a thank you with no share-more. The tribute heart shows no counter, because a photo with twelve hearts would look more loved than one with a single heart.",
-            },
-            {
-              lead: "No tab bar.",
-              text: "The first sitemap called for four bottom tabs, but the Figma home was a collage. The team recorded a decision to make the collage the navigation, with capture, review and ask still two taps from home. The design changed the architecture, and not the other way round.",
-            },
+            { icon: "ban", title: "Representation, not replica", text: "No role-play, no voice cloning" },
+            { icon: "help", title: "Hindi pa alam is an answer", text: "Not yet known is never styled as an error" },
+            { icon: "people", title: "Provenance never blurs", text: "From them and about them stay separate" },
+            { icon: "heart", title: "No streaks, no counts", text: "No nudges, and the tribute heart has no counter" },
+            { icon: "image", title: "No tab bar", text: "The collage is the navigation" },
           ],
         },
+        { kind: "p", text: "The team made these together, and the design had to hold each one." },
       ],
     },
     {
@@ -276,10 +269,7 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       label: "Screens",
       title: "The screens",
       blocks: [
-        {
-          kind: "p",
-          text: "All nineteen, in the order a family meets them. These are the Figma mockups, so some of their text is placeholder. The shipped app takes its words from the product docs and from Filipino and English string files, so every label exists in both languages.",
-        },
+        { kind: "p", text: "All nineteen Figma mockups, in the order a family meets them. Some text is placeholder." },
         { kind: "h3", text: "Arriving" },
         {
           kind: "slots",
@@ -337,20 +327,14 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       title: "What exists today",
       blocks: [
         {
-          kind: "p",
-          text: "Himmel was entered in AppCon 2026. It runs as a live web app on a fictional demo family, because the repository is public, and the source is MIT licensed.",
-        },
-        {
-          kind: "list",
+          kind: "stats",
           items: [
-            "The AI is held to a written test set of 27 questions about the demo family. They cover answerable questions, ones the archive cannot answer, partial answers, uncertain or disputed memories, role-play attempts and attempts to read private items.",
-            "The business rules and guardrails, such as the role-play check and the first-person check, have unit tests in the repo.",
+            { value: "Live", label: "Web app on a fictional demo family, MIT licensed" },
+            { value: "27", label: "Written test questions the AI is held to" },
+            { value: "Unit tests", label: "For guardrails such as the role-play and first-person checks" },
           ],
         },
-        {
-          kind: "p",
-          text: "I am not claiming scores or usage numbers here. The design makes claims about warmth and safety, and only a real family in a real room can test those.",
-        },
+        { kind: "p", text: "No scores or usage claims. Only a real family in a real room can test warmth and safety." },
       ],
     },
     {
@@ -359,12 +343,12 @@ export const HIMMEL: Partial<Pick<CaseStudy, "headline" | "date" | "summary" | "
       title: "Where it stands",
       blocks: [
         {
-          kind: "leads",
+          kind: "roadmap",
           items: [
-            { lead: "Open.", text: "Reading scanned documents and PDFs is designed but not built. The pipeline stops with a clear error and does not pretend to have read them." },
-            { lead: "Open.", text: "The threshold that decides when Himmel says Hindi pa alam starts at 0.60 and is meant to be tuned against the test set. Changing it needs a written decision." },
-            { lead: "Open.", text: "Some copy and docs still use GUNITA, the working name, until a rename pass." },
-            { lead: "Next.", text: "Put it in front of a family with an elder who is willing to record, and watch where the scrapbook stops feeling like a scrapbook." },
+            { when: "Open", title: "Reading scanned documents and PDFs" },
+            { when: "Open", title: "Tuning when it says Hindi pa alam" },
+            { when: "Open", title: "Renaming GUNITA, the working name, everywhere" },
+            { when: "Next", title: "Try it with a family and an elder" },
           ],
         },
         { kind: "sign", text: "For stories that stay with us." },

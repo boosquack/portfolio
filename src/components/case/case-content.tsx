@@ -6,6 +6,7 @@ import { CASE_STUDIES, type Block, type CaseStudy } from "@/data/case-studies";
 import { DATA } from "@/data/resume";
 import CaseClip from "./case-clip";
 import CaseFilm from "./case-film";
+import renderFigure from "./case-figures";
 import { himmelSans, himmelScript, himmelSerif, plexMono, plexSans } from "./case-fonts";
 
 const SPECIMEN_FONT: Record<string, string> = {
@@ -315,6 +316,8 @@ function renderBlock(b: Block, i: number, blocks: Block[]) {
           {b.caption && <figcaption>{b.caption}</figcaption>}
         </figure>
       );
+    default:
+      return renderFigure(b, i);
   }
 }
 
@@ -391,7 +394,7 @@ export default function CaseContent({ study }: { study: CaseStudy }) {
   const others = CASE_STUDIES.filter((s) => s.slug !== study.slug);
   const experiment = study.layout === "experiment";
   return (
-    <article className={experiment ? "case-article xp" : "case-article"}>
+    <article className={experiment ? "case-article xp" : "case-article"} data-slug={study.slug}>
       {experiment ? <Head study={study} /> : <Panel study={study} />}
       <div className="case-main">
         {!experiment && study.headline && <p className="case-headline">{study.headline}</p>}

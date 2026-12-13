@@ -1,5 +1,6 @@
 "use client";
 
+import MobileNav from "@/components/mobile-nav";
 import { DATA } from "@/data/resume";
 import { finishPageWipe, wipeClick } from "@/lib/page-wipe";
 import { cn } from "@/lib/utils";
@@ -67,45 +68,6 @@ function DesktopNav() {
         </span>
       </a>
     </header>
-  );
-}
-
-function MobileNav() {
-  const pathname = usePathname();
-  const router = useRouter();
-
-  return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-background/95 backdrop-blur-sm border-t border-border">
-      <div className="flex items-center justify-between h-14 px-5">
-        <Link href="/" className="text-sm font-medium text-foreground">
-          {DATA.name.split(" ")[0]}
-        </Link>
-        <div className="flex items-center gap-4">
-          {navItems.map((item) =>
-            item.external ? (
-              <a
-                key={item.href}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {item.label}
-              </a>
-            ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={(e) => wipeClick(e, pathname, item.href, router.push)}
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {item.label}
-              </Link>
-            )
-          )}
-        </div>
-      </div>
-    </nav>
   );
 }
 

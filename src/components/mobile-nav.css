@@ -1,0 +1,144 @@
+/* mobile-nav.tsx: the top pill and its card, sized after terishim.com. Desktop has the sidebar instead. */
+.mn {
+  --mn-muted: color-mix(in srgb, var(--foreground) 42%, var(--background));
+  --mn-line: color-mix(in srgb, var(--foreground) 9%, transparent);
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 500;
+}
+.mn > * {
+  pointer-events: auto;
+}
+.mn-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--mn-line);
+  border-radius: 999px;
+  background: var(--background);
+  box-shadow: 0 1px 2px rgb(24 24 27 / 0.07);
+  color: var(--foreground);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    scale 0.18s ease,
+    background-color 0.18s ease;
+}
+.mn-trigger:active {
+  scale: 0.96;
+}
+.mn[data-open] .mn-trigger {
+  border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+}
+.mn-burger {
+  width: 14px;
+  height: 14px;
+  color: var(--mn-muted);
+}
+.mn[data-open] .mn-burger {
+  color: var(--foreground);
+}
+.mn-panel {
+  width: min(15rem, calc(100vw - 32px));
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  margin-top: 8px;
+  padding: 24px;
+  border: 1px solid var(--mn-line);
+  border-radius: 2px;
+  background: var(--background);
+  box-shadow: 0 1px 2px rgb(24 24 27 / 0.07);
+  font-size: 13px;
+  animation: mn-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mn-panel[hidden] {
+  display: none;
+}
+.mn ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mn-pages {
+  gap: 2px;
+}
+.mn a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px; /* a comfortable thumb target */
+}
+.mn-pages a {
+  color: var(--mn-muted);
+}
+.mn-pages a[aria-current] {
+  color: var(--foreground);
+}
+.mn-mark {
+  width: 12px;
+  height: 12px;
+  color: var(--mn-muted);
+  opacity: 0;
+}
+.mn-pages a[aria-current] .mn-mark {
+  opacity: 1;
+}
+.mn-contact {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mn-line);
+}
+.mn-contact p {
+  margin: 0 0 4px;
+  font-size: 11px;
+  color: var(--mn-muted);
+}
+.mn-contact a {
+  gap: 8px;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.mn-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+/* a case study has its own close button */
+html[data-case] .mn {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .mn {
+    display: none;
+  }
+}
+@keyframes mn-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-panel {
+    animation: none;
+  }
+}
+/* give the page headings room under the pill */
+@media (max-width: 1023px) {
+  html .wb[data-page] .wb-intro,
+  html .wb .ap {
+    padding-top: 96px;
+  }
+}
